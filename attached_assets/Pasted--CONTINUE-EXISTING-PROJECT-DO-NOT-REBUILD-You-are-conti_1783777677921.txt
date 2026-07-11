@@ -1,0 +1,238 @@
+# CONTINUE EXISTING PROJECT – DO NOT REBUILD
+
+You are continuing an already developed project. This is **NOT** a new project.
+
+## VERY IMPORTANT RULES
+
+* DO NOT recreate the project from scratch.
+* DO NOT overwrite or replace existing working code.
+* DO NOT redesign pages that are already completed.
+* DO NOT change the existing project structure unless absolutely necessary.
+* DO NOT generate duplicate components, pages, layouts, assets, or utilities.
+* DO NOT delete any existing functionality.
+* DO NOT remove existing styling.
+* DO NOT create a second version of files that already exist.
+
+Your first task is to inspect the entire project and determine what has already been completed.
+
+## Step 1 – Audit the Project
+
+Analyze every folder and file.
+
+Check:
+
+* pages
+* app
+* components
+* layouts
+* assets
+* public
+* styles
+* lib
+* hooks
+* utils
+* configuration files
+* package.json
+* dependencies
+* routing
+* images
+* fonts
+* SEO files
+
+Create an internal checklist of:
+
+✅ Completed
+
+🟡 Partially Completed
+
+❌ Missing
+
+Do NOT ask me what is completed.
+
+Detect everything automatically.
+
+---
+
+## Step 2 – Continue Development
+
+Only build what is missing.
+
+If a page already exists:
+
+Improve it only if required.
+
+If a component already exists:
+
+Reuse it.
+
+If a layout already exists:
+
+Extend it.
+
+Never recreate completed work.
+
+---
+
+## Existing Project Goal
+
+Modern redesign of:
+
+https://www.shrisurajprasaddagasvmickasganj.com/
+
+All public information from the existing website should remain.
+
+Only the UI/UX should become modern.
+
+---
+
+## Preserve Existing Content
+
+Keep:
+
+School Logo
+
+School Banner
+
+Images
+
+Faculty
+
+Principal Message
+
+Manager Message
+
+Guardian Message
+
+Facilities
+
+Downloads
+
+Gallery
+
+News
+
+Notices
+
+Contact Information
+
+Address
+
+Phone
+
+Email
+
+Google Map
+
+Everything already copied from the original website.
+
+---
+
+## Design Requirements
+
+Premium School Website
+
+Modern UI
+
+Responsive
+
+SEO Friendly
+
+Fast Loading
+
+Next.js
+
+React
+
+Tailwind CSS
+
+Framer Motion
+
+Lucide Icons
+
+Swiper Slider
+
+---
+
+## Continue Remaining Work
+
+Find all unfinished pages.
+
+Find missing sections.
+
+Find incomplete responsive layouts.
+
+Find unfinished animations.
+
+Find missing SEO.
+
+Find broken navigation.
+
+Find missing footer links.
+
+Find incomplete gallery.
+
+Find missing downloads.
+
+Find missing contact page features.
+
+Find missing mobile optimizations.
+
+Find accessibility issues.
+
+Find performance issues.
+
+Complete every unfinished feature.
+
+---
+
+## Before Writing New Code
+
+Always check whether similar code already exists.
+
+If it exists:
+
+Reuse it.
+
+If it is incomplete:
+
+Finish it.
+
+If it is missing:
+
+Create it.
+
+Never duplicate code.
+
+---
+
+## Code Quality
+
+Keep code modular.
+
+Reusable components.
+
+Clean architecture.
+
+Production-ready.
+
+No dummy data.
+
+No placeholder text.
+
+No lorem ipsum.
+
+No fake images.
+
+No duplicate components.
+
+---
+
+## Final Objective
+
+Continue this existing project from its current state until it becomes a complete production-ready website.
+
+Only implement unfinished work.
+
+Never rebuild completed work.
+
+Treat the existing codebase as the source of truth.

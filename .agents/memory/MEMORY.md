@@ -1,0 +1,1 @@
+- [School website build](school-website-build.md) — full school site built from scratch; all pages, routing, components, and theme in place.

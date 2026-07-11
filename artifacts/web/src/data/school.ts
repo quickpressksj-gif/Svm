@@ -1,0 +1,347 @@
+export const schoolInfo = {
+  name: 'श्री सूरज प्रसाद डागा सरस्वती विद्या मन्दिर इण्टर कॉलेज',
+  nameEn: 'Shri Suraj Prasad Daga Saraswati Vidya Mandir Inter College',
+  shortName: 'SSPD SVM Inter College',
+  established: 1972,
+  affiliation: 'माध्यमिक शिक्षा परिषद उत्तर प्रदेश',
+  affiliationEn: 'UP Madhyamik Shiksha Parishad (UPMSP)',
+  organization: 'विद्या भारती अखिल भारतीय शिक्षण संस्थान',
+  address: 'Amanpur Marg, Kasganj, Uttar Pradesh - 207123',
+  phone: ['+91-9412520368', '+91-9410061930'],
+  email: 'svm13kasganj@gmail.com',
+  mapUrl:
+    'https://maps.google.com/maps?q=Amanpur+Marg,+Kasganj,+Uttar+Pradesh+207123&output=embed',
+  socialLinks: {
+    facebook: 'https://facebook.com/',
+    instagram: 'https://instagram.com/',
+  },
+  logoUrl:
+    'https://www.shrisurajprasaddagasvmickasganj.com/wp-content/uploads/2023/07/Shri-Suraj-Prasad-Daga-S.-V.-M.-Inter-College.png',
+};
+
+export const heroImages = [
+  {
+    src: 'https://www.shrisurajprasaddagasvmickasganj.com/wp-content/uploads/2024/07/20230409_110948.jpg',
+    alt: 'School Building',
+  },
+  {
+    src: 'https://www.shrisurajprasaddagasvmickasganj.com/wp-content/uploads/2024/07/DSC_0058.jpg',
+    alt: 'School Events',
+  },
+  {
+    src: 'https://www.shrisurajprasaddagasvmickasganj.com/wp-content/uploads/2024/07/DSC_0198.jpg',
+    alt: 'Students Activities',
+  },
+  {
+    src: 'https://www.shrisurajprasaddagasvmickasganj.com/wp-content/uploads/2024/07/DSC_0233.jpg',
+    alt: 'Cultural Program',
+  },
+  {
+    src: 'https://www.shrisurajprasaddagasvmickasganj.com/wp-content/uploads/2024/07/DSC_0240.jpg',
+    alt: 'School Campus',
+  },
+  {
+    src: 'https://www.shrisurajprasaddagasvmickasganj.com/wp-content/uploads/2024/07/DSC_0655.jpg',
+    alt: 'Annual Function',
+  },
+  {
+    src: 'https://www.shrisurajprasaddagasvmickasganj.com/wp-content/uploads/2024/07/DSC_0798.jpg',
+    alt: 'Sports Day',
+  },
+  {
+    src: 'https://www.shrisurajprasaddagasvmickasganj.com/wp-content/uploads/2024/07/DSC_0860.jpg',
+    alt: 'Celebration',
+  },
+];
+
+export const stats = [
+  { id: 'est', value: '1972', label: 'Established', labelHi: 'स्थापना वर्ष' },
+  { id: 'years', value: '50+', label: 'Years of Excellence', labelHi: 'वर्षों की उत्कृष्टता' },
+  { id: 'students', value: '2000+', label: 'Students', labelHi: 'छात्र' },
+  { id: 'faculty', value: '50+', label: 'Expert Faculty', labelHi: 'अनुभवी शिक्षक' },
+];
+
+export const news = [
+  {
+    id: 1,
+    title: 'नई प्रवेश प्रक्रिया शुरू',
+    titleEn: 'New Admissions Open',
+    date: '2024-04-01',
+    description:
+      'शैक्षणिक सत्र 2024-25 के लिए नई प्रवेश प्रक्रिया प्रारंभ हो गई है। इच्छुक छात्र विद्यालय कार्यालय में संपर्क करें।',
+  },
+  {
+    id: 2,
+    title: 'छात्रवृत्ति आवेदन',
+    titleEn: 'Scholarship Form Online',
+    date: '2024-03-15',
+    description:
+      'छात्रवृत्ति एवं प्रतिपूर्ति का फार्म ऑनलाइन करने हेतु विद्यार्थी विद्यालय की वेबसाइट पर जायें।',
+  },
+  {
+    id: 3,
+    title: 'उत्तर पुस्तिका पुनर्मूल्यांकन',
+    titleEn: 'Re-evaluation Applications',
+    date: '2024-02-10',
+    description:
+      'हाईस्कूल एवं इंटरमीडिएट की उत्तर पुस्तिकाओं की पुनः जांच हेतु ऑनलाइन आवेदन का लिंक उपलब्ध है।',
+  },
+  {
+    id: 4,
+    title: 'वार्षिक खेलकूद प्रतियोगिता',
+    titleEn: 'Annual Sports Day',
+    date: '2024-01-20',
+    description:
+      'विद्यालय की वार्षिक खेलकूद प्रतियोगिता का आयोजन मार्च माह में किया जाएगा। सभी छात्र भाग लें।',
+  },
+];
+
+export const notices = [
+  { id: 1, text: 'New Admissions Open for Session 2024-25 — Contact School Office' },
+  { id: 2, text: 'Annual Sports Day — March 2024 — All Students Participate' },
+  { id: 3, text: 'Board Exam Forms Submission Last Date — December 2024' },
+  { id: 4, text: 'Scholarship Applications Open — Apply Online Now' },
+  { id: 5, text: 'Parent-Teacher Meeting — Last Saturday of Every Month' },
+  { id: 6, text: 'School will remain closed on account of Diwali — Oct 31–Nov 3' },
+];
+
+export const administrationFaculty = [
+  {
+    name: 'श्री भूपेंद्र कुमार सिंह',
+    nameEn: 'Shri Bhupendra Kumar Singh',
+    role: 'प्रधानाचार्य',
+    roleEn: 'Principal',
+    qualification: '',
+    image:
+      'https://www.shrisurajprasaddagasvmickasganj.com/wp-content/uploads/2024/07/shri-bhupendra-1.png',
+  },
+  {
+    name: 'श्री ब्रजेश चंद्र पांडेय',
+    nameEn: 'Shri Brajesh Chandra Pandey',
+    role: 'उप प्रधानाचार्य',
+    roleEn: 'Vice Principal',
+    qualification: '',
+    image:
+      'https://www.shrisurajprasaddagasvmickasganj.com/wp-content/uploads/2024/07/shri-brajesh-1.png',
+  },
+  {
+    name: 'श्री विपिन कुमार',
+    nameEn: 'Shri Vipin Kumar',
+    role: 'समन्वयक',
+    roleEn: 'Coordinator',
+    qualification: '',
+    image:
+      'https://www.shrisurajprasaddagasvmickasganj.com/wp-content/uploads/2024/07/shri-vipin-1.png',
+  },
+  {
+    name: 'श्री शशांक माहेश्वरी',
+    nameEn: 'Shri Shashank Maheshwari',
+    role: 'कार्यालय प्रमुख (प्रा०)',
+    roleEn: 'Office Head',
+    qualification: 'M. Com., B. Ed.',
+    image:
+      'https://www.shrisurajprasaddagasvmickasganj.com/wp-content/uploads/2024/07/shri-shashank-1.png',
+  },
+  {
+    name: 'श्री अशोक कुमार',
+    nameEn: 'Shri Ashok Kumar',
+    role: 'कार्यालय सहायक (प्रा०)',
+    roleEn: 'Office Assistant',
+    qualification: 'B.A.',
+    image:
+      'https://www.shrisurajprasaddagasvmickasganj.com/wp-content/uploads/2024/07/shri-ashok-1.png',
+  },
+  {
+    name: 'श्री मनीष राणा',
+    nameEn: 'Shri Manish Rana',
+    role: 'कार्यालय सहायक (प्रा०)',
+    roleEn: 'Office Assistant',
+    qualification: 'B. Com., CCC, DOAP',
+    image:
+      'https://www.shrisurajprasaddagasvmickasganj.com/wp-content/uploads/2024/07/shri-manish-1.png',
+  },
+  {
+    name: 'श्री हर्ष कुमार सिंह',
+    nameEn: 'Shri Harsh Kumar Singh',
+    role: 'कार्यालय सहायक (अ० का०)',
+    roleEn: 'Office Assistant',
+    qualification: 'M. Com., B. Ed., CCC',
+    image:
+      'https://www.shrisurajprasaddagasvmickasganj.com/wp-content/uploads/2024/07/shri-harsh-1.png',
+  },
+];
+
+export const galleryImages = [
+  {
+    src: 'https://www.shrisurajprasaddagasvmickasganj.com/wp-content/uploads/2026/04/photos-1-768x512.png',
+    full: 'https://www.shrisurajprasaddagasvmickasganj.com/wp-content/uploads/2026/04/photos-1.png',
+    alt: 'School Event',
+  },
+  {
+    src: 'https://www.shrisurajprasaddagasvmickasganj.com/wp-content/uploads/2026/04/photos-2-768x512.png',
+    full: 'https://www.shrisurajprasaddagasvmickasganj.com/wp-content/uploads/2026/04/photos-2.png',
+    alt: 'School Activity',
+  },
+  {
+    src: 'https://www.shrisurajprasaddagasvmickasganj.com/wp-content/uploads/2026/04/photos-7-768x576.jpg',
+    full: 'https://www.shrisurajprasaddagasvmickasganj.com/wp-content/uploads/2026/04/photos-7-scaled.jpg',
+    alt: 'Cultural Program',
+  },
+  {
+    src: 'https://www.shrisurajprasaddagasvmickasganj.com/wp-content/uploads/2026/04/photos-8-768x576.jpg',
+    full: 'https://www.shrisurajprasaddagasvmickasganj.com/wp-content/uploads/2026/04/photos-8-scaled.jpg',
+    alt: 'Sports Day',
+  },
+  {
+    src: 'https://www.shrisurajprasaddagasvmickasganj.com/wp-content/uploads/2026/04/photos-6-768x576.jpg',
+    full: 'https://www.shrisurajprasaddagasvmickasganj.com/wp-content/uploads/2026/04/photos-6-scaled.jpg',
+    alt: 'Annual Function',
+  },
+  {
+    src: 'https://www.shrisurajprasaddagasvmickasganj.com/wp-content/uploads/2026/04/photos-9-768x576.jpeg',
+    full: 'https://www.shrisurajprasaddagasvmickasganj.com/wp-content/uploads/2026/04/photos-9.jpeg',
+    alt: 'Prize Distribution',
+  },
+  {
+    src: 'https://www.shrisurajprasaddagasvmickasganj.com/wp-content/uploads/2026/04/photos-6-768x433.jpeg',
+    full: 'https://www.shrisurajprasaddagasvmickasganj.com/wp-content/uploads/2026/04/photos-6.jpeg',
+    alt: 'Classroom',
+  },
+  {
+    src: 'https://www.shrisurajprasaddagasvmickasganj.com/wp-content/uploads/2026/04/photos-10.jpeg',
+    full: 'https://www.shrisurajprasaddagasvmickasganj.com/wp-content/uploads/2026/04/photos-10.jpeg',
+    alt: 'School Ground',
+  },
+  {
+    src: 'https://www.shrisurajprasaddagasvmickasganj.com/wp-content/uploads/2026/04/photos-3-768x576.jpeg',
+    full: 'https://www.shrisurajprasaddagasvmickasganj.com/wp-content/uploads/2026/04/photos-3.jpeg',
+    alt: 'Republic Day',
+  },
+  {
+    src: 'https://www.shrisurajprasaddagasvmickasganj.com/wp-content/uploads/2026/04/photos-1-768x512.jpg',
+    full: 'https://www.shrisurajprasaddagasvmickasganj.com/wp-content/uploads/2026/04/photos-1-scaled.jpg',
+    alt: 'Assembly',
+  },
+  {
+    src: 'https://www.shrisurajprasaddagasvmickasganj.com/wp-content/uploads/2026/04/photos-4-768x576.jpg',
+    full: 'https://www.shrisurajprasaddagasvmickasganj.com/wp-content/uploads/2026/04/photos-4.jpg',
+    alt: 'Workshop',
+  },
+];
+
+export const programs = [
+  {
+    level: 'जूनियर (कक्षा 6-8)',
+    levelEn: 'Junior (Class 6–8)',
+    subjects: [
+      { hi: 'हिन्दी', en: 'Hindi' },
+      { hi: 'अंग्रेजी', en: 'English' },
+      { hi: 'विज्ञान', en: 'Science' },
+      { hi: 'गणित', en: 'Mathematics' },
+      { hi: 'सामाजिक अध्ययन', en: 'Social Studies' },
+      { hi: 'वाणिज्य/कला', en: 'Commerce / Arts' },
+      { hi: 'संस्कृत', en: 'Sanskrit' },
+      { hi: 'कम्प्यूटर', en: 'Computer' },
+      { hi: 'शारीरिक शिक्षा', en: 'Physical Education' },
+      { hi: 'नैतिक एवं आध्यात्मिक शिक्षा', en: 'Moral & Spiritual Education' },
+      { hi: 'कौशल विकास (वैकल्पिक)', en: 'Skill Development (Optional)' },
+    ],
+  },
+  {
+    level: 'हाईस्कूल (कक्षा 9-10)',
+    levelEn: 'High School (Class 9–10)',
+    subjects: [
+      { hi: 'हिन्दी', en: 'Hindi' },
+      { hi: 'अंग्रेजी', en: 'English' },
+      { hi: 'विज्ञान', en: 'Science' },
+      { hi: 'गणित / जीव विज्ञान', en: 'Mathematics / Biology' },
+      { hi: 'सामाजिक अध्ययन', en: 'Social Studies' },
+      { hi: 'प्राविधिक कला / चित्रकला / वाणिज्य', en: 'Technical Arts / Drawing / Commerce' },
+      { hi: 'नैतिक एवं व्यापारिक शिक्षा', en: 'Moral & Business Education' },
+    ],
+  },
+  {
+    level: 'इण्टरमीडिएट — विज्ञान वर्ग (कक्षा 11-12)',
+    levelEn: 'Intermediate — Science Stream (Class 11–12)',
+    subjects: [
+      { hi: 'हिन्दी', en: 'Hindi' },
+      { hi: 'अंग्रेजी', en: 'English' },
+      { hi: 'भौतिक विज्ञान', en: 'Physics' },
+      { hi: 'रसायन विज्ञान', en: 'Chemistry' },
+      { hi: 'गणित', en: 'Mathematics' },
+      { hi: 'जीव विज्ञान', en: 'Biology' },
+      { hi: 'कम्प्यूटर विज्ञान', en: 'Computer Science' },
+    ],
+  },
+  {
+    level: 'इण्टरमीडिएट — कला वर्ग (कक्षा 11-12)',
+    levelEn: 'Intermediate — Arts Stream (Class 11–12)',
+    subjects: [
+      { hi: 'हिन्दी', en: 'Hindi' },
+      { hi: 'अंग्रेजी', en: 'English' },
+      { hi: 'इतिहास', en: 'History' },
+      { hi: 'भूगोल', en: 'Geography' },
+      { hi: 'नागरिक शास्त्र', en: 'Civics' },
+      { hi: 'अर्थशास्त्र', en: 'Economics' },
+      { hi: 'समाजशास्त्र', en: 'Sociology' },
+    ],
+  },
+  {
+    level: 'इण्टरमीडिएट — वाणिज्य वर्ग (कक्षा 11-12)',
+    levelEn: 'Intermediate — Commerce Stream (Class 11–12)',
+    subjects: [
+      { hi: 'हिन्दी', en: 'Hindi' },
+      { hi: 'अंग्रेजी', en: 'English' },
+      { hi: 'लेखाशास्त्र', en: 'Accountancy' },
+      { hi: 'व्यवसाय अध्ययन', en: 'Business Studies' },
+      { hi: 'अर्थशास्त्र', en: 'Economics' },
+      { hi: 'गणित', en: 'Mathematics' },
+    ],
+  },
+];
+
+export const achievements = [
+  'माध्यमिक शिक्षा परिषद उ०प्र० आयोजित बोर्ड परीक्षा का उत्कृष्ट परिणाम',
+  'सरस्वती प्रतिभा खोज परीक्षा में प्रतिवर्ष अनेक छात्रों का चयन',
+  'विभिन्न सार्वजनिक क्षेत्रों में विद्यालय के छात्रों का चयन',
+  'क्षेत्रीय खेलकूद प्रतियोगिता में स्वर्ण एवं रजत पदक',
+  'अखिल भारतीय खेलकूद प्रतियोगिता में कांस्य पदक',
+  'सरकारी जिला खेलकूद प्रतियोगिता में सब जूनियर एवं जूनियर बालक वर्ग में जिले में प्रथम स्थान',
+  'UPTU, CPT आदि प्रतियोगी परीक्षाओं में प्रतिवर्ष छात्रों का चयन',
+];
+
+export const downloads = [
+  { title: 'Society Registration', titleHi: 'समिति पंजीकरण', file: '#' },
+  { title: 'Society Members', titleHi: 'समिति सदस्य', file: '#' },
+  { title: 'Bal Kalyan Samiti Letter', titleHi: 'बाल कल्याण समिति पत्र', file: '#' },
+  { title: 'Administration Faculty', titleHi: 'प्रशासनिक कर्मचारी', file: '#' },
+  { title: 'Teaching Faculty', titleHi: 'शिक्षण कर्मचारी', file: '#' },
+  { title: 'Board Result', titleHi: 'बोर्ड परीक्षा परिणाम', file: '#' },
+  { title: 'Affiliation Certificate', titleHi: 'मान्यता प्रमाण पत्र', file: '#' },
+  { title: 'Office Faculty', titleHi: 'कार्यालय कर्मचारी', file: '#' },
+];
+
+export const externalLinks = [
+  { title: 'UPMSP Official Website', url: 'https://upmsp.edu.in/' },
+  { title: 'UP Board Results', url: 'https://results.upmsp.edu.in/' },
+  { title: 'UDISE+', url: 'https://udiseplus.gov.in/#/en/home' },
+  { title: 'Vidya Bharati Alumni', url: 'https://www.vidyabharatialumni.org/' },
+  { title: 'JSS Portal', url: 'https://jss.gov.in/' },
+];
+
+export const navLinks = [
+  { label: 'Home', labelHi: 'होम', href: '/' },
+  { label: 'About Us', labelHi: 'हमारे बारे में', href: '/about' },
+  {
+    label: 'Academics',
+    labelHi: 'शिक्षण',
+    href: '/programs',
+    children: [
+      { label: 'Programs', labelHi: 'पाठ्यक्रम', href: '/programs' },
+      { label: 'Faculty', labelHi: 'संकाय', href: '/faculty' },
+    ],
+  },
+  { label: 'Gallery', labelHi: 'गैलरी', href: '/gallery' },
+  { label: 'Downloads', labelHi: 'डाउनलोड', href: '/downloads' },
+  { label: 'Contact', labelHi: 'संपर्क', href: '/contact' },
+];
