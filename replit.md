@@ -1,36 +1,41 @@
-# [Project name]
+# SSPD Saraswati Vidya Mandir Inter College
 
-_Replace the heading above with the project's name, and this line with one sentence describing what this app does for users._
+School website for SSPD Saraswati Vidya Mandir Inter College — a React frontend with an Express API backend.
 
 ## Run & Operate
 
-- `pnpm --filter @workspace/api-server run dev` — run the API server (port 5000)
+- **Web frontend**: `pnpm --filter @workspace/web run dev` (workflow: `artifacts/web: web`)
+- **API server**: `pnpm --filter @workspace/api-server run dev` (workflow: `artifacts/api-server: API Server`)
 - `pnpm run typecheck` — full typecheck across all packages
 - `pnpm run build` — typecheck + build all packages
 - `pnpm --filter @workspace/api-spec run codegen` — regenerate API hooks and Zod schemas from the OpenAPI spec
 - `pnpm --filter @workspace/db run push` — push DB schema changes (dev only)
-- Required env: `DATABASE_URL` — Postgres connection string
+- Required env: `DATABASE_URL` — Postgres connection string (managed automatically by Replit)
 
 ## Stack
 
 - pnpm workspaces, Node.js 24, TypeScript 5.9
+- Frontend: React + Vite, Tailwind CSS, Radix UI, Framer Motion, Wouter (routing)
 - API: Express 5
 - DB: PostgreSQL + Drizzle ORM
 - Validation: Zod (`zod/v4`), `drizzle-zod`
-- API codegen: Orval (from OpenAPI spec)
-- Build: esbuild (CJS bundle)
+- API codegen: Orval (from OpenAPI spec in `lib/api-spec/openapi.yaml`)
+- Build: esbuild (bundles API server to `dist/index.mjs`)
 
 ## Where things live
 
-_Populate as you build — short repo map plus pointers to the source-of-truth file for DB schema, API contracts, theme files, etc._
+- `artifacts/web/src/` — React frontend (entry: `main.tsx`)
+- `artifacts/api-server/src/` — Express backend (entry: `index.ts`)
+- `lib/db/` — Drizzle ORM schema and DB connection
+- `lib/api-spec/openapi.yaml` — OpenAPI spec (source of truth for API contracts)
+- `lib/api-client-react/` — generated React hooks (from Orval codegen)
+- `lib/api-zod/` — generated Zod schemas (from Orval codegen)
 
 ## Architecture decisions
 
-_Populate as you build — non-obvious choices a reader couldn't infer from the code (3-5 bullets)._
-
-## Product
-
-_Describe the high-level user-facing capabilities of this app once they exist._
+- API contract is defined in `lib/api-spec/openapi.yaml`; client hooks and Zod schemas are generated from it via Orval — always run codegen after changing the spec.
+- API server bundles to a single ESM file via esbuild before starting; `pnpm run build` must succeed before `pnpm run start`.
+- `DATABASE_URL` is runtime-managed by Replit (built-in PostgreSQL); do not set it manually.
 
 ## User preferences
 
@@ -38,8 +43,9 @@ _Populate as you build — explicit user instructions worth remembering across s
 
 ## Gotchas
 
-_Populate as you build — sharp edges, "always run X before Y" rules._
+- Always run `pnpm install` after cloning or pulling changes before starting workflows.
+- Changing the OpenAPI spec requires running `pnpm --filter @workspace/api-spec run codegen` to regenerate client code.
 
 ## Pointers
 
-- See the `pnpm-workspace` skill for workspace structure, TypeScript setup, and package details
+- See the `pnpm-workspace` skill for workspace structure, TypeScript setup, and package details.
