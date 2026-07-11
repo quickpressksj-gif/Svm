@@ -1,20 +1,35 @@
-import { BellRing } from 'lucide-react';
+import { Bell } from 'lucide-react';
 import { notices } from '@/data/school';
 
 export default function NoticeBar() {
-  const text = notices.map((n) => n.text).join('   •   ');
+  // Duplicate notices for seamless loop
+  const doubled = [...notices, ...notices];
 
   return (
-    <div className="bg-primary text-primary-foreground">
-      <div className="max-w-7xl mx-auto flex items-center">
-        <div className="shrink-0 flex items-center gap-2 px-4 py-2 bg-yellow-500 text-yellow-900 font-semibold text-xs sm:text-sm">
-          <BellRing className="h-4 w-4 animate-pulse" />
-          <span className="hidden sm:block">NOTICE</span>
-        </div>
-        <div className="marquee-wrapper flex-1 py-2 px-2 overflow-hidden">
-          <span className="marquee-text text-xs sm:text-sm text-white/90">
-            {text}
+    <div
+      className="bg-amber-50 border-y border-amber-200"
+      role="marquee"
+      aria-label="School notices and announcements"
+    >
+      <div className="flex items-stretch">
+        {/* Label badge */}
+        <div className="flex-shrink-0 flex items-center gap-2 school-gradient px-4 md:px-6 py-2.5">
+          <Bell className="w-4 h-4 text-amber-300 animate-pulse" aria-hidden="true" />
+          <span className="text-white text-xs font-bold tracking-[0.18em] uppercase whitespace-nowrap">
+            सूचनाएँ
           </span>
+        </div>
+
+        {/* Scrolling track */}
+        <div className="marquee-wrapper flex-1 overflow-hidden py-2.5">
+          <div className="marquee-track">
+            {doubled.map((notice, i) => (
+              <span key={i} className="inline-flex items-center gap-2 mr-10">
+                <span className="w-1.5 h-1.5 rounded-full bg-amber-500 flex-shrink-0" aria-hidden="true" />
+                <span className="text-amber-900 text-sm font-medium">{notice.text}</span>
+              </span>
+            ))}
+          </div>
         </div>
       </div>
     </div>

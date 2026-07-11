@@ -1,102 +1,166 @@
 import { useState, useEffect, useCallback } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { AnimatePresence, motion } from 'framer-motion';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import { heroImages } from '@/data/school';
+import { Link } from 'wouter';
 
 export default function HeroSlider() {
   const [current, setCurrent] = useState(0);
   const [direction, setDirection] = useState(1);
+  const [paused, setPaused] = useState(false);
 
-  const next = useCallback(() => {
-    setDirection(1);
-    setCurrent((c) => (c + 1) % heroImages.length);
-  }, []);
-
-  const prev = useCallback(() => {
-    setDirection(-1);
-    setCurrent((c) => (c - 1 + heroImages.length) % heroImages.length);
-  }, []);
+  const go = useCallback(
+    (next: number, dir: number) => {
+      setDirection(dir);
+      setCurrent((next + heroImages.length) % heroImages.length);
+    },
+    []
+  );
 
   useEffect(() => {
-    const timer = setInterval(next, 5000);
+    if (paused) return;
+    const timer = setInterval(() => go(current + 1, 1), 6000);
     return () => clearInterval(timer);
-  }, [next]);
-
-  const variants = {
-    enter: (dir: number) => ({ x: dir > 0 ? '100%' : '-100%', opacity: 0 }),
-    center: { x: 0, opacity: 1 },
-    exit: (dir: number) => ({ x: dir > 0 ? '-100%' : '100%', opacity: 0 }),
-  };
+  }, [current, paused, go]);
 
   return (
-    <div className="relative w-full overflow-hidden bg-gray-900" style={{ height: 'clamp(320px, 60vh, 600px)' }}>
-      <AnimatePresence initial={false} custom={direction} mode="popLayout">
+    <section
+      className="relative w-full overflow-hidden"
+      style={{ height: '100svh', minHeight: 560 }}
+      aria-label="School photo gallery slideshow"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+    >
+      {/* Images with Ken Burns */}
+      <AnimatePresence initial={false} custom={direction}>
         <motion.div
           key={current}
-          custom={direction}
-          variants={variants}
-          initial="enter"
-          animate="center"
-          exit="exit"
-          transition={{ duration: 0.6, ease: [0.25, 0.46, 0.45, 0.94] }}
           className="absolute inset-0"
+          custom={direction}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 1.1, ease: 'easeInOut' }}
         >
           <img
             src={heroImages[current].src}
             alt={heroImages[current].alt}
-            className="w-full h-full object-cover"
+            className={`w-full h-full object-cover ${current % 2 === 0 ? 'ken-burns-a' : 'ken-burns-b'}`}
           />
-          {/* Gradient overlay */}
-          <div className="absolute inset-0 bg-gradient-to-b from-black/30 via-black/10 to-black/60" />
         </motion.div>
       </AnimatePresence>
 
-      {/* School name overlay */}
-      <div className="absolute inset-0 flex flex-col items-center justify-end pb-10 px-4 text-center z-10">
+      {/* Layered cinematic overlay */}
+      <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-black/15 pointer-events-none" />
+      <div className="absolute inset-0 bg-gradient-to-r from-black/30 via-transparent to-transparent pointer-events-none" />
+
+      {/* Decorative top bar */}
+      <div className="absolute top-0 left-0 right-0 h-1 gold-gradient opacity-80" />
+
+      {/* Hero Content */}
+      <div className="absolute inset-0 flex flex-col items-center justify-center px-4 text-center">
+        {/* Badge */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.3, duration: 0.6 }}
+          transition={{ delay: 0.3, duration: 0.8 }}
+          className="mb-5"
         >
-          <p className="text-yellow-300 text-sm md:text-base font-semibold tracking-widest uppercase mb-2">
+          <span className="inline-flex items-center gap-2 bg-white/10 backdrop-blur-sm border border-white/20 text-amber-300 text-xs font-semibold tracking-[0.2em] uppercase px-5 py-2 rounded-full">
+            <span className="w-1.5 h-1.5 rounded-full bg-amber-400 animate-pulse" />
             विद्या भारती संस्था
-          </p>
-          <h1 className="text-white text-xl md:text-3xl lg:text-4xl font-bold drop-shadow-lg leading-snug max-w-3xl">
-            श्री सूरज प्रसाद डागा सरस्वती विद्या मन्दिर इण्टर कॉलेज
-          </h1>
-          <p className="text-white/80 text-sm md:text-base mt-2">
-            माध्यमिक शिक्षा परिषद उत्तर प्रदेश द्वारा मान्यता प्राप्त
-          </p>
+          </span>
+        </motion.div>
+
+        {/* School name */}
+        <motion.h1
+          initial={{ opacity: 0, y: 30 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.5, duration: 0.9 }}
+          className="font-display text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-white leading-tight max-w-5xl mb-4"
+          style={{ textShadow: '0 4px 24px rgba(0,0,0,0.4)' }}
+        >
+          श्री सूरज प्रसाद डागा
+          <br />
+          <span className="text-gradient-gold">सरस्वती विद्या मन्दिर</span>
+        </motion.h1>
+
+        {/* Affiliation */}
+        <motion.p
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.7, duration: 0.8 }}
+          className="text-white/75 text-base md:text-lg mb-2 tracking-wide"
+        >
+          इण्टर कॉलेज, कासगंज
+        </motion.p>
+        <motion.p
+          initial={{ opacity: 0, y: 20 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.85, duration: 0.8 }}
+          className="text-white/55 text-sm md:text-base mb-10"
+        >
+          माध्यमिक शिक्षा परिषद उत्तर प्रदेश द्वारा मान्यता प्राप्त · स्थापना 1972
+        </motion.p>
+
+        {/* CTA Buttons */}
+        <motion.div
+          initial={{ opacity: 0, y: 24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 1.0, duration: 0.8 }}
+          className="flex flex-wrap gap-4 justify-center"
+        >
+          <Link href="/programs">
+            <button className="gold-gradient text-amber-950 font-semibold px-8 py-3.5 rounded-full text-sm tracking-wide hover:opacity-90 transition-all hover:scale-105 shadow-lg shadow-amber-500/30">
+              हमारे पाठ्यक्रम देखें
+            </button>
+          </Link>
+          <Link href="/contact">
+            <button className="bg-white/10 backdrop-blur-sm border border-white/30 text-white font-semibold px-8 py-3.5 rounded-full text-sm tracking-wide hover:bg-white/20 transition-all hover:scale-105">
+              प्रवेश जानकारी
+            </button>
+          </Link>
         </motion.div>
       </div>
 
-      {/* Navigation arrows */}
+      {/* Prev / Next Arrows */}
       <button
-        onClick={prev}
-        className="absolute left-3 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-white/20 backdrop-blur-sm flex items-center justify-center text-white hover:bg-white/35 transition-colors"
         aria-label="Previous slide"
+        onClick={() => go(current - 1, -1)}
+        className="absolute left-4 md:left-8 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/10 backdrop-blur-sm border border-white/20 text-white flex items-center justify-center hover:bg-white/25 transition-all focus-visible:ring-2 focus-visible:ring-white"
       >
-        <ChevronLeft className="h-5 w-5" />
+        <ChevronLeft className="w-5 h-5" />
       </button>
       <button
-        onClick={next}
-        className="absolute right-3 top-1/2 -translate-y-1/2 z-20 w-10 h-10 rounded-full bg-white/20 backdrop-blur-sm flex items-center justify-center text-white hover:bg-white/35 transition-colors"
         aria-label="Next slide"
+        onClick={() => go(current + 1, 1)}
+        className="absolute right-4 md:right-8 top-1/2 -translate-y-1/2 w-11 h-11 rounded-full bg-white/10 backdrop-blur-sm border border-white/20 text-white flex items-center justify-center hover:bg-white/25 transition-all focus-visible:ring-2 focus-visible:ring-white"
       >
-        <ChevronRight className="h-5 w-5" />
+        <ChevronRight className="w-5 h-5" />
       </button>
 
-      {/* Dots */}
-      <div className="absolute bottom-3 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2">
+      {/* Slide indicators */}
+      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex gap-2" role="tablist" aria-label="Slide navigation">
         {heroImages.map((_, i) => (
           <button
             key={i}
-            onClick={() => { setDirection(i > current ? 1 : -1); setCurrent(i); }}
-            className={`h-2 rounded-full transition-all duration-300 ${i === current ? 'w-6 bg-yellow-400' : 'w-2 bg-white/50 hover:bg-white/80'}`}
+            role="tab"
+            aria-selected={i === current}
             aria-label={`Go to slide ${i + 1}`}
+            onClick={() => go(i, i > current ? 1 : -1)}
+            className={`rounded-full transition-all duration-400 focus-visible:ring-2 focus-visible:ring-white ${
+              i === current
+                ? 'w-8 h-2.5 bg-amber-400'
+                : 'w-2.5 h-2.5 bg-white/40 hover:bg-white/70'
+            }`}
           />
         ))}
       </div>
-    </div>
+
+      {/* Slide counter */}
+      <div className="absolute bottom-8 right-6 md:right-10 text-white/50 text-xs font-mono">
+        {String(current + 1).padStart(2, '0')} / {String(heroImages.length).padStart(2, '0')}
+      </div>
+    </section>
   );
 }

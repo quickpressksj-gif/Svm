@@ -1,131 +1,239 @@
-import { motion } from 'framer-motion';
-import { BookOpen, CheckCircle2 } from 'lucide-react';
+import { useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { Link } from 'wouter';
+import {
+  FlaskConical, Monitor, BookOpen, Dumbbell, Microscope,
+  Music, Palette, Calculator, Globe, ArrowRight, CheckCircle2
+} from 'lucide-react';
 import Layout from '@/components/layout/Layout';
 import { programs } from '@/data/school';
 
-const fadeUp = { hidden: { opacity: 0, y: 30 }, visible: { opacity: 1, y: 0 } };
-const stagger = { hidden: {}, visible: { transition: { staggerChildren: 0.08 } } };
+const fadeUp = { hidden: { opacity: 0, y: 24 }, visible: { opacity: 1, y: 0 } };
+const stagger = { hidden: {}, visible: { transition: { staggerChildren: 0.09 } } };
 
-const levelColors = [
-  'bg-blue-50 border-blue-200 text-blue-700',
-  'bg-green-50 border-green-200 text-green-700',
-  'bg-purple-50 border-purple-200 text-purple-700',
-  'bg-orange-50 border-orange-200 text-orange-700',
-  'bg-rose-50 border-rose-200 text-rose-700',
+function SectionLabel({ children }: { children: React.ReactNode }) {
+  return <p className="text-amber-500 text-xs font-bold tracking-[0.22em] uppercase mb-3">{children}</p>;
+}
+
+const tabs = programs.map((p, i) => ({ ...p, id: i }));
+
+const streamColors = [
+  { bg: 'from-blue-600 to-blue-800', light: 'bg-blue-50 text-blue-700 border-blue-200' },
+  { bg: 'from-indigo-600 to-indigo-800', light: 'bg-indigo-50 text-indigo-700 border-indigo-200' },
+  { bg: 'from-emerald-600 to-emerald-800', light: 'bg-emerald-50 text-emerald-700 border-emerald-200' },
+  { bg: 'from-purple-600 to-purple-800', light: 'bg-purple-50 text-purple-700 border-purple-200' },
+  { bg: 'from-amber-600 to-amber-800', light: 'bg-amber-50 text-amber-700 border-amber-200' },
 ];
 
-export default function Programs() {
+const facilities = [
+  { icon: FlaskConical, title: 'Science Laboratory', desc: 'Fully equipped Physics, Chemistry, and Biology labs' },
+  { icon: Monitor, title: 'Computer Lab', desc: 'Modern computer facility with internet connectivity' },
+  { icon: BookOpen, title: 'Library', desc: 'Rich collection of books, journals, and references' },
+  { icon: Dumbbell, title: 'Sports Ground', desc: 'Spacious ground for cricket, football, and athletics' },
+  { icon: Microscope, title: 'Biology Lab', desc: 'Well-maintained microscopy and specimen collection' },
+  { icon: Music, title: 'Cultural Hall', desc: 'Dedicated space for assemblies and cultural programs' },
+  { icon: Palette, title: 'Art Room', desc: 'Creative space for drawing, painting, and craft' },
+  { icon: Globe, title: 'Smart Classes', desc: 'Audio-visual aids for interactive learning' },
+];
+
+export default function ProgramsPage() {
+  const [active, setActive] = useState(0);
+
+  const currentProgram = tabs[active];
+  const colors = streamColors[active];
+
   return (
     <Layout title="Academic Programs">
       {/* Page Hero */}
-      <div className="school-gradient py-14 px-4 text-center text-white">
-        <motion.div initial="hidden" animate="visible" variants={fadeUp} transition={{ duration: 0.5 }}>
-          <span className="text-yellow-300 text-xs font-semibold tracking-widest uppercase">शिक्षण</span>
-          <h1 className="text-2xl md:text-4xl font-bold mt-2">Academic Programs</h1>
-          <p className="text-white/70 mt-2 text-sm">पाठ्यक्रम एवं विषय</p>
-        </motion.div>
+      <div className="school-gradient pt-28 pb-16 relative overflow-hidden">
+        <div className="absolute inset-0 opacity-10"
+          style={{ backgroundImage: 'radial-gradient(circle at 30% 60%, hsl(38 92% 50%) 0%, transparent 55%)' }}
+        />
+        <div className="max-w-7xl mx-auto px-4 relative z-10">
+          <motion.div initial={{ opacity: 0, y: 24 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.7 }}>
+            <p className="text-amber-400 text-xs font-bold tracking-[0.22em] uppercase mb-4">शिक्षण</p>
+            <h1 className="font-display text-4xl md:text-6xl font-bold text-white mb-4">Academic Programs</h1>
+            <div className="w-16 h-1 gold-gradient rounded-full mb-5" />
+            <p className="text-white/65 text-base md:text-lg max-w-2xl">
+              Comprehensive education from Class VI to XII across three streams, aligned with UP Board curriculum.
+            </p>
+          </motion.div>
+        </div>
       </div>
 
       {/* Intro */}
-      <section className="py-10 px-4 bg-muted/40">
-        <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} className="max-w-3xl mx-auto text-center">
-          <h2 className="text-xl md:text-2xl font-bold text-foreground mb-3">
-            शिक्षण – विषय
-          </h2>
-          <p className="text-muted-foreground text-sm leading-relaxed">
-            विद्यालय में कक्षा 6 से इण्टरमीडिएट तक के छात्रों के लिए विभिन्न पाठ्यक्रमों की
-            व्यवस्था है। माध्यमिक शिक्षा परिषद उत्तर प्रदेश के निर्देशानुसार निम्न विषय
-            पढ़ाये जा रहे हैं।
-          </p>
-        </motion.div>
+      <section className="py-12 px-4 bg-white border-b border-border/40">
+        <div className="max-w-4xl mx-auto text-center">
+          <motion.p
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.2 }}
+            className="text-muted-foreground leading-relaxed text-base"
+          >
+            विद्यालय में कक्षा 6 से इंटरमीडिएट तक के छात्रों के लिए विभिन्न पाठ्यक्रमों की व्यवस्था है। माध्यमिक शिक्षा परिषद उत्तर प्रदेश के निर्देशानुसार निम्न विषय पढ़ाये जा रहे हैं।
+          </motion.p>
+        </div>
       </section>
 
-      {/* Programs Grid */}
-      <section className="section-padding bg-white">
+      {/* Tab Navigation + Content */}
+      <section className="section-padding cream-bg" aria-labelledby="programs-heading">
         <div className="max-w-7xl mx-auto">
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            variants={stagger}
-            className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6"
+          <div className="text-center mb-10">
+            <SectionLabel>Curriculum</SectionLabel>
+            <h2 id="programs-heading" className="font-display text-3xl font-bold text-primary mb-3">
+              Subjects Offered
+            </h2>
+            <span className="block w-16 h-0.5 gold-gradient rounded mx-auto" />
+          </div>
+
+          {/* Tabs */}
+          <div
+            className="flex flex-wrap gap-2 justify-center mb-10"
+            role="tablist"
+            aria-label="Academic program tabs"
           >
-            {programs.map((prog, idx) => (
-              <motion.div
-                key={prog.level}
-                variants={fadeUp}
-                className="bg-white rounded-2xl border border-border shadow-sm hover:shadow-md transition-shadow overflow-hidden"
+            {tabs.map((tab, i) => (
+              <button
+                key={tab.id}
+                role="tab"
+                aria-selected={active === i}
+                aria-controls={`tab-panel-${i}`}
+                id={`tab-${i}`}
+                onClick={() => setActive(i)}
+                className={`px-4 py-2.5 rounded-full text-sm font-semibold transition-all ${
+                  active === i
+                    ? 'bg-primary text-white shadow-md shadow-primary/25'
+                    : 'bg-white border border-border/60 text-muted-foreground hover:border-primary/30 hover:text-primary'
+                }`}
               >
-                {/* Header */}
-                <div className="school-gradient p-5">
-                  <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-xl bg-white/20 flex items-center justify-center">
-                      <BookOpen className="h-5 w-5 text-white" />
-                    </div>
+                <span className="hidden sm:inline">{tab.levelEn}</span>
+                <span className="sm:hidden">{tab.levelEn.split('(')[0].trim()}</span>
+              </button>
+            ))}
+          </div>
+
+          {/* Tab panel */}
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={active}
+              id={`tab-panel-${active}`}
+              role="tabpanel"
+              aria-labelledby={`tab-${active}`}
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -16 }}
+              transition={{ duration: 0.35 }}
+            >
+              <div className="bg-white rounded-3xl shadow-md border border-border/40 overflow-hidden">
+                {/* Stream header */}
+                <div className={`bg-gradient-to-r ${colors.bg} p-8 text-white`}>
+                  <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
                     <div>
-                      <h3 className="font-bold text-white text-sm leading-snug">{prog.level}</h3>
-                      <p className="text-white/70 text-xs">{prog.levelEn}</p>
+                      <p className="text-white/60 text-xs font-bold tracking-widest uppercase mb-2">
+                        Stream
+                      </p>
+                      <h3 className="font-display text-2xl md:text-3xl font-bold mb-1">
+                        {currentProgram.levelEn}
+                      </h3>
+                      <p className="text-white/70 text-base">{currentProgram.level}</p>
+                    </div>
+                    <div className="bg-white/10 border border-white/15 backdrop-blur-sm rounded-2xl px-6 py-4 text-center">
+                      <p className="text-white/70 text-xs font-medium mb-1">Subjects Offered</p>
+                      <p className="font-display text-4xl font-bold">{currentProgram.subjects.length}</p>
                     </div>
                   </div>
                 </div>
 
-                {/* Subjects */}
-                <div className="p-5">
-                  <p className="text-xs font-semibold text-muted-foreground uppercase tracking-wider mb-3">Subjects Offered</p>
-                  <ul className="space-y-2">
-                    {prog.subjects.map((subj) => (
-                      <li key={subj.en} className="flex items-center gap-2.5 group">
-                        <CheckCircle2 className="h-4 w-4 text-primary shrink-0" />
-                        <span className="text-sm text-foreground">{subj.hi}</span>
-                        <span className="text-xs text-muted-foreground ml-auto">{subj.en}</span>
-                      </li>
+                {/* Subject grid */}
+                <div className="p-8">
+                  <h4 className="text-xs font-bold text-muted-foreground tracking-widest uppercase mb-5">
+                    Subjects Offered
+                  </h4>
+                  <motion.div
+                    variants={stagger}
+                    initial="hidden"
+                    animate="visible"
+                    className="grid sm:grid-cols-2 lg:grid-cols-3 gap-3"
+                  >
+                    {currentProgram.subjects.map((subject, j) => (
+                      <motion.div
+                        key={j}
+                        variants={fadeUp}
+                        className={`flex items-center gap-3 border rounded-xl px-4 py-3 ${colors.light}`}
+                      >
+                        <CheckCircle2 className="w-4 h-4 flex-shrink-0 opacity-70" aria-hidden="true" />
+                        <div>
+                          <p className="font-medium text-sm">{subject.en}</p>
+                          <p className="text-xs opacity-70">{subject.hi}</p>
+                        </div>
+                      </motion.div>
                     ))}
-                  </ul>
+                  </motion.div>
                 </div>
+              </div>
+            </motion.div>
+          </AnimatePresence>
+        </div>
+      </section>
 
-                {/* Count Badge */}
-                <div className="px-5 pb-4">
-                  <span className={`inline-flex items-center gap-1 text-xs px-2.5 py-1 rounded-full border font-medium ${levelColors[idx % levelColors.length]}`}>
-                    {prog.subjects.length} subjects
-                  </span>
+      {/* Facilities */}
+      <section className="section-padding bg-white" aria-labelledby="facilities-heading">
+        <div className="max-w-7xl mx-auto">
+          <div className="text-center mb-12">
+            <SectionLabel>Infrastructure</SectionLabel>
+            <h2 id="facilities-heading" className="font-display text-3xl md:text-4xl font-bold text-primary mb-3">
+              School Facilities
+            </h2>
+            <span className="block w-16 h-0.5 gold-gradient rounded mx-auto mb-4" />
+            <p className="text-muted-foreground text-sm max-w-lg mx-auto">
+              State-of-the-art facilities to support academic and extracurricular growth.
+            </p>
+          </div>
+          <motion.div
+            variants={stagger}
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, amount: 0.2 }}
+            className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5"
+          >
+            {facilities.map((fac, i) => (
+              <motion.div
+                key={i}
+                variants={fadeUp}
+                className="premium-card bg-white border border-border/50 rounded-2xl p-6 shadow-sm hover:shadow-md hover:border-primary/20 group"
+              >
+                <div className="w-12 h-12 school-gradient rounded-xl flex items-center justify-center mb-4 group-hover:scale-110 transition-transform">
+                  <fac.icon className="w-5 h-5 text-amber-300" aria-hidden="true" />
                 </div>
+                <h3 className="font-semibold text-foreground text-base mb-1.5">{fac.title}</h3>
+                <p className="text-muted-foreground text-sm leading-relaxed">{fac.desc}</p>
               </motion.div>
             ))}
           </motion.div>
         </div>
       </section>
 
-      {/* Facilities */}
-      <section className="section-padding bg-muted/40">
-        <div className="max-w-7xl mx-auto">
-          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} className="text-center mb-10">
-            <span className="text-xs font-semibold tracking-widest uppercase text-secondary">Facilities</span>
-            <h2 className="text-2xl font-bold mt-2">Learning Facilities</h2>
-            <p className="text-muted-foreground text-sm mt-1">सुविधायें</p>
-          </motion.div>
-          <motion.div
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            variants={stagger}
-            className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4"
+      {/* CTA */}
+      <section className="py-16 px-4 school-gradient text-center">
+        <motion.div
+          initial={{ opacity: 0, y: 20 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+        >
+          <p className="text-white/60 text-xs font-bold tracking-widest uppercase mb-4">Admissions Open</p>
+          <h2 className="font-display text-3xl font-bold text-white mb-4">
+            Ready to Join SSPD SVM?
+          </h2>
+          <p className="text-white/65 mb-8 max-w-md mx-auto text-base">
+            Secure your child's place in one of Kasganj's premier educational institutions.
+          </p>
+          <Link
+            href="/contact"
+            className="inline-flex items-center gap-2 gold-gradient text-amber-950 font-bold px-8 py-4 rounded-full text-base hover:opacity-90 transition-all hover:scale-105 shadow-lg shadow-amber-400/25"
           >
-            {[
-              { emoji: '🔬', label: 'Science Lab', hi: 'विज्ञान प्रयोगशाला' },
-              { emoji: '💻', label: 'Computer Lab', hi: 'कम्प्यूटर कक्ष' },
-              { emoji: '📚', label: 'Library', hi: 'पुस्तकालय' },
-              { emoji: '🏟️', label: 'Sports Ground', hi: 'खेल मैदान' },
-              { emoji: '🎨', label: 'Art Room', hi: 'कला कक्ष' },
-              { emoji: '🏫', label: 'Class Rooms', hi: 'कक्षा-कक्ष' },
-            ].map((f) => (
-              <motion.div key={f.label} variants={fadeUp} className="bg-white rounded-xl p-4 text-center border border-border shadow-sm hover:shadow-md transition-shadow">
-                <div className="text-3xl mb-2">{f.emoji}</div>
-                <p className="text-xs font-semibold text-foreground">{f.label}</p>
-                <p className="text-[10px] text-muted-foreground mt-0.5">{f.hi}</p>
-              </motion.div>
-            ))}
-          </motion.div>
-        </div>
+            Apply Now <ArrowRight className="w-5 h-5" />
+          </Link>
+        </motion.div>
       </section>
     </Layout>
   );

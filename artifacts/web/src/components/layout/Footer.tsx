@@ -1,67 +1,84 @@
 import { Link } from 'wouter';
-import { Phone, Mail, MapPin, Facebook, Instagram, ExternalLink } from 'lucide-react';
-import { schoolInfo, navLinks, externalLinks } from '@/data/school';
+import { Phone, Mail, MapPin, Facebook, Instagram, ExternalLink, ArrowRight } from 'lucide-react';
+import { schoolInfo, navLinks, externalLinks, downloads } from '@/data/school';
 
 export default function Footer() {
   const year = new Date().getFullYear();
 
+  const quickLinks = navLinks.filter((l) => !l.children);
+  const academicLinks = navLinks.find((l) => l.children)?.children ?? [];
+
   return (
-    <footer className="school-gradient text-white">
-      {/* Main footer */}
-      <div className="max-w-7xl mx-auto px-4 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10">
-          {/* About Column */}
-          <div className="lg:col-span-2">
-            <div className="flex items-start gap-3 mb-4">
+    <footer className="school-gradient text-white" aria-label="Site footer">
+      {/* Decorative gold top border */}
+      <div className="h-1 gold-gradient" />
+
+      <div className="max-w-7xl mx-auto px-4 py-14">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10">
+
+          {/* Column 1 — School info */}
+          <div className="sm:col-span-2 lg:col-span-1">
+            <div className="flex items-center gap-3 mb-5">
               <img
                 src={schoolInfo.logoUrl}
-                alt={schoolInfo.shortName}
-                className="h-14 w-auto object-contain brightness-0 invert"
-                onError={(e) => { (e.target as HTMLImageElement).style.display = 'none'; }}
+                alt="School logo"
+                className="h-14 w-14 object-contain rounded-lg bg-white/10 p-1"
               />
               <div>
-                <h3 className="font-bold text-base leading-snug">{schoolInfo.shortName}</h3>
-                <p className="text-white/70 text-xs mt-0.5">{schoolInfo.affiliation}</p>
+                <p className="font-bold text-base leading-tight">{schoolInfo.shortName}</p>
+                <p className="text-white/50 text-xs mt-0.5">Est. {schoolInfo.established}</p>
               </div>
             </div>
-            <p className="text-white/75 text-sm leading-relaxed mb-5 max-w-sm">
-              विद्या भारती अखिल भारतीय शिक्षण संस्थान से सम्बद्ध यह विद्यालय सन् 1972 से
-              शिक्षा और संस्कार की उज्ज्वल परम्परा को निभाता आ रहा है।
+            <p className="text-white/65 text-sm leading-relaxed mb-5">
+              विद्या भारती अखिल भारतीय शिक्षण संस्थान से संबद्ध, कासगंज की एक अग्रणी शिक्षण संस्था। गुणवत्तापूर्ण शिक्षा एवं संस्कार।
             </p>
-            <div className="space-y-2 text-sm text-white/75">
-              <a href={`tel:${schoolInfo.phone[0]}`} className="flex items-center gap-2 hover:text-white transition-colors">
-                <Phone className="h-4 w-4 text-yellow-400 shrink-0" />
-                {schoolInfo.phone[0]} | {schoolInfo.phone[1]}
+            <div className="flex gap-3">
+              <a
+                href={schoolInfo.socialLinks.facebook}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Facebook"
+                className="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center hover:bg-amber-400 hover:text-amber-950 transition-all"
+              >
+                <Facebook className="w-4 h-4" />
               </a>
-              <a href={`mailto:${schoolInfo.email}`} className="flex items-center gap-2 hover:text-white transition-colors">
-                <Mail className="h-4 w-4 text-yellow-400 shrink-0" />
-                {schoolInfo.email}
-              </a>
-              <div className="flex items-start gap-2">
-                <MapPin className="h-4 w-4 text-yellow-400 shrink-0 mt-0.5" />
-                <span>{schoolInfo.address}</span>
-              </div>
-            </div>
-            <div className="flex items-center gap-3 mt-5">
-              <a href={schoolInfo.socialLinks.facebook} target="_blank" rel="noopener noreferrer"
-                className="w-9 h-9 rounded-full border border-white/20 flex items-center justify-center hover:bg-white/10 transition-colors">
-                <Facebook className="h-4 w-4" />
-              </a>
-              <a href={schoolInfo.socialLinks.instagram} target="_blank" rel="noopener noreferrer"
-                className="w-9 h-9 rounded-full border border-white/20 flex items-center justify-center hover:bg-white/10 transition-colors">
-                <Instagram className="h-4 w-4" />
+              <a
+                href={schoolInfo.socialLinks.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Instagram"
+                className="w-9 h-9 rounded-full bg-white/10 flex items-center justify-center hover:bg-amber-400 hover:text-amber-950 transition-all"
+              >
+                <Instagram className="w-4 h-4" />
               </a>
             </div>
           </div>
 
-          {/* Quick Links */}
+          {/* Column 2 — Quick Links */}
           <div>
-            <h3 className="font-semibold text-base mb-4 pb-2 border-b border-white/20">Quick Links</h3>
-            <ul className="space-y-2">
-              {navLinks.map((link) => (
+            <h3 className="font-display font-semibold text-base mb-5 flex items-center gap-2">
+              <span className="w-5 h-0.5 gold-gradient rounded" />
+              Quick Links
+            </h3>
+            <ul className="space-y-2.5">
+              {quickLinks.map((link) => (
                 <li key={link.href}>
-                  <Link href={link.href} className="text-white/70 hover:text-white text-sm transition-colors flex items-center gap-1.5 group">
-                    <span className="w-1.5 h-1.5 rounded-full bg-yellow-400/60 group-hover:bg-yellow-400 transition-colors shrink-0" />
+                  <Link
+                    href={link.href}
+                    className="flex items-center gap-2 text-white/65 text-sm hover:text-amber-300 transition-colors group"
+                  >
+                    <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+                    {link.label}
+                  </Link>
+                </li>
+              ))}
+              {academicLinks.map((link) => (
+                <li key={link.href}>
+                  <Link
+                    href={link.href}
+                    className="flex items-center gap-2 text-white/65 text-sm hover:text-amber-300 transition-colors group"
+                  >
+                    <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
                     {link.label}
                   </Link>
                 </li>
@@ -69,43 +86,104 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* External Links */}
+          {/* Column 3 — External & Documents */}
           <div>
-            <h3 className="font-semibold text-base mb-4 pb-2 border-b border-white/20">External Links</h3>
-            <ul className="space-y-2">
+            <h3 className="font-display font-semibold text-base mb-5 flex items-center gap-2">
+              <span className="w-5 h-0.5 gold-gradient rounded" />
+              External Resources
+            </h3>
+            <ul className="space-y-2.5">
               {externalLinks.map((link) => (
                 <li key={link.url}>
-                  <a href={link.url} target="_blank" rel="noopener noreferrer"
-                    className="text-white/70 hover:text-white text-sm transition-colors flex items-center gap-1.5 group">
-                    <ExternalLink className="h-3 w-3 text-yellow-400/60 group-hover:text-yellow-400 transition-colors shrink-0" />
+                  <a
+                    href={link.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center gap-2 text-white/65 text-sm hover:text-amber-300 transition-colors group"
+                  >
+                    <ExternalLink className="w-3.5 h-3.5 flex-shrink-0" />
                     {link.title}
                   </a>
                 </li>
               ))}
             </ul>
+            <h3 className="font-display font-semibold text-base mt-7 mb-4 flex items-center gap-2">
+              <span className="w-5 h-0.5 gold-gradient rounded" />
+              Mandatory Docs
+            </h3>
+            <ul className="space-y-2.5">
+              {downloads.slice(0, 4).map((doc) => (
+                <li key={doc.title}>
+                  <Link
+                    href="/downloads"
+                    className="flex items-center gap-2 text-white/65 text-sm hover:text-amber-300 transition-colors group"
+                  >
+                    <ArrowRight className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+                    {doc.title}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
 
-            <div className="mt-6">
-              <h4 className="font-semibold text-sm mb-3 text-white/90">Mandatory Documents</h4>
-              <ul className="space-y-1.5 text-sm text-white/70">
-                {['Society Registration', 'Teaching Faculty', 'Board Result', 'Affiliation'].map((d) => (
-                  <li key={d}>
-                    <Link href="/downloads" className="hover:text-white transition-colors flex items-center gap-1.5 group">
-                      <span className="w-1.5 h-1.5 rounded-full bg-yellow-400/60 group-hover:bg-yellow-400 transition-colors shrink-0" />
-                      {d}
-                    </Link>
-                  </li>
-                ))}
-              </ul>
+          {/* Column 4 — Contact */}
+          <div>
+            <h3 className="font-display font-semibold text-base mb-5 flex items-center gap-2">
+              <span className="w-5 h-0.5 gold-gradient rounded" />
+              Contact Us
+            </h3>
+            <ul className="space-y-4">
+              <li>
+                <div className="flex gap-3">
+                  <MapPin className="w-4 h-4 text-amber-400 mt-0.5 flex-shrink-0" />
+                  <p className="text-white/65 text-sm leading-relaxed">{schoolInfo.address}</p>
+                </div>
+              </li>
+              <li>
+                <div className="flex gap-3 flex-wrap">
+                  <Phone className="w-4 h-4 text-amber-400 mt-0.5 flex-shrink-0" />
+                  <div className="space-y-1">
+                    {schoolInfo.phone.map((p) => (
+                      <a
+                        key={p}
+                        href={`tel:${p}`}
+                        className="block text-white/65 text-sm hover:text-amber-300 transition-colors"
+                      >
+                        {p}
+                      </a>
+                    ))}
+                  </div>
+                </div>
+              </li>
+              <li>
+                <div className="flex gap-3">
+                  <Mail className="w-4 h-4 text-amber-400 mt-0.5 flex-shrink-0" />
+                  <a
+                    href={`mailto:${schoolInfo.email}`}
+                    className="text-white/65 text-sm hover:text-amber-300 transition-colors break-all"
+                  >
+                    {schoolInfo.email}
+                  </a>
+                </div>
+              </li>
+            </ul>
+
+            <div className="mt-6 p-4 bg-white/5 rounded-xl border border-white/10">
+              <p className="text-white/80 text-xs font-medium mb-1">Office Hours</p>
+              <p className="text-white/55 text-xs">Mon – Sat: 8:00 AM – 2:00 PM</p>
+              <p className="text-white/55 text-xs">Sunday: Closed</p>
             </div>
           </div>
         </div>
       </div>
 
       {/* Bottom bar */}
-      <div className="border-t border-white/15">
-        <div className="max-w-7xl mx-auto px-4 py-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-white/60 text-xs">
-          <p>© {year} {schoolInfo.shortName}. All Rights Reserved.</p>
-          <p>Affiliated to {schoolInfo.affiliationEn}</p>
+      <div className="border-t border-white/10">
+        <div className="max-w-7xl mx-auto px-4 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-white/40 text-xs">
+          <p>© {year} {schoolInfo.nameEn}. All rights reserved.</p>
+          <p className="text-white/30">
+            Affiliated to {schoolInfo.affiliationEn}
+          </p>
         </div>
       </div>
     </footer>
