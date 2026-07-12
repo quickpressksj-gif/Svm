@@ -1,0 +1,66 @@
+## Content Migration Update
+
+The new website must include **every public page, section, image, document, faculty record, and content** from the existing website:
+
+**https://www.shrisurajprasaddagasvmickasganj.com/**
+
+### Mandatory Pages to Migrate Completely
+
+* By The Guardian
+* From The Manager's Pen
+* Principal's Message
+* Administration Faculty
+* Teaching Faculty
+* Office Faculty
+* Group D Staff
+
+### Migration Instructions
+
+* Crawl and extract all publicly available content from the existing website.
+* Copy all text exactly as published.
+* Copy all faculty names, designations, qualifications, profile photos, and other publicly available information.
+* Copy all staff records without omitting any entries.
+* Copy all available images, banners, logo, icons, PDFs, downloadable documents, and attachments.
+* Preserve all contact information, address, phone numbers, email, Google Map, and school details.
+* Keep all Hindi and English content exactly as it appears.
+* Do not summarize or shorten any message or content.
+* Do not generate AI-written replacements for any existing content.
+* Do not use placeholder text, dummy data, stock photos, or fake faculty information.
+* If a page contains tables, recreate them as modern responsive tables or professional cards while preserving all original data.
+* If a faculty member has a photograph on the current website, include it in the redesigned website.
+* Preserve every publicly accessible document and download link.
+
+### Faculty Section
+
+Create separate premium pages for:
+
+* Administration Faculty
+* Teaching Faculty
+* Office Faculty
+* Group D Staff
+
+Each page must display:
+
+* Profile Photo
+* Full Name
+* Designation
+* Qualification
+* Department (if available)
+* Responsive Card/Grid Layout
+* Search Functionality
+* Category Filter
+* Smooth Animations
+
+### Important
+
+Do **not** skip these sections because they are mandatory:
+
+* By The Guardian
+* From The Manager's Pen
+* Principal's Message
+* Administration Faculty
+* Teaching Faculty
+* Office Faculty
+* Group D Staff
+
+The final website should contain **100% of the publicly available information** from the existing website, presented with a modern, premium, responsive UI while preserving the school's original branding and content.

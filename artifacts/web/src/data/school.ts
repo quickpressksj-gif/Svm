@@ -15,8 +15,7 @@ export const schoolInfo = {
     facebook: 'https://facebook.com/',
     instagram: 'https://instagram.com/',
   },
-  logoUrl:
-    'https://www.shrisurajprasaddagasvmickasganj.com/wp-content/uploads/2023/07/Shri-Suraj-Prasad-Daga-S.-V.-M.-Inter-College.png',
+  logoUrl: '/logo-vidya-bharati.png',
 };
 
 export const heroImages = [
@@ -329,16 +328,94 @@ export const externalLinks = [
   { title: 'JSS Portal', url: 'https://jss.gov.in/' },
 ];
 
+export const teachingFaculty = [
+  { name: 'श्री भूपेंद्र कुमार सिंह', nameEn: 'Shri Bhupendra Kumar Singh', role: 'प्रधानाचार्य', qualification: 'M.A.(Eng.), B.Ed.' },
+  { name: 'श्री ब्रजेश चन्द्र पाण्डेय', nameEn: 'Shri Brajesh Chandra Pandey', role: 'उप प्रधानाचार्य', qualification: 'M.Com., B.Ed.' },
+  { name: 'श्री सतीश चन्द्र', nameEn: 'Shri Satish Chandra', role: 'प्रवक्ता/अनुशासन प्रमुख', qualification: 'M.A.(Eng.)' },
+  { name: 'श्री सूर्यवीर सिंह', nameEn: 'Shri Suryaveer Singh', role: 'प्रवक्ता', qualification: 'M.Sc.(Physics)' },
+  { name: 'श्री योगेश कुमार वार्ष्णेय', nameEn: 'Shri Yogesh Kumar Varshney', role: 'प्रवक्ता', qualification: 'M.Sc.(Chemistry), B.Ed.' },
+  { name: 'श्री सौरभ सिंह', nameEn: 'Shri Saurabh Singh', role: 'प्रवक्ता', qualification: 'M.Sc., B.Ed.' },
+  { name: 'श्री दिनेश कुमार', nameEn: 'Shri Dinesh Kumar', role: 'प्रवक्ता', qualification: 'M.Sc.(Chemistry), B.Ed.' },
+  { name: 'श्री देवेन्द्र सिंह', nameEn: 'Shri Devendra Singh', role: 'प्रवक्ता', qualification: 'M.A., B.Ed., D.Lib.' },
+  { name: 'श्री अजय कुमार', nameEn: 'Shri Ajay Kumar', role: 'प्रवक्ता', qualification: 'M.Sc., B.Ed.' },
+  { name: 'श्री हृदेश कुमार द्विवेदी', nameEn: 'Shri Hridesh Kumar Dwivedi', role: 'स०अ०', qualification: 'M.A.(Eng. Sanskrit), B.Ed.' },
+  { name: 'श्री राजबहादुर सिंह', nameEn: 'Shri Rajbahadur Singh', role: 'स०अ०', qualification: 'M.Com., M.A., B.Ed.' },
+  { name: 'श्री अजयपाल सिंह', nameEn: 'Shri Ajaypal Singh', role: 'स०अ०', qualification: 'M.A.(Sanskrit), B.Ed.' },
+  { name: 'श्री भृंगेश कुमार', nameEn: 'Shri Bhringesh Kumar', role: 'स०अ०', qualification: 'M.A., M.Com., B.Ed.' },
+  { name: 'श्री बादशाह शास्त्री', nameEn: 'Shri Badshah Shastri', role: 'स०अ०', qualification: 'साहित्याचार्य B.Ed.' },
+  { name: 'श्री हरस्वरूप', nameEn: 'Shri Harswaroop', role: 'स०अ०', qualification: 'B.Sc., B.P.Ed.' },
+  { name: 'श्री जयप्रकाश वर्मा', nameEn: 'Shri Jaiprakash Verma', role: 'स०अ०', qualification: 'M.A., D.P.Ed.' },
+  { name: 'श्री करन सिंह', nameEn: 'Shri Karan Singh', role: 'स०अ०', qualification: 'M.Sc., B.Ed.' },
+  { name: 'श्री पवन कुमार', nameEn: 'Shri Pawan Kumar', role: 'स०अ०', qualification: 'M.Sc., B.Ed.' },
+  { name: 'श्री राकेश कुमार', nameEn: 'Shri Rakesh Kumar', role: 'स०अ०', qualification: 'B.Sc., B.Ed.' },
+  { name: 'श्री दीपक कुमार रॉय', nameEn: 'Shri Deepak Kumar Roy', role: 'स०अ०', qualification: 'M.A., I.G.D. Bombay' },
+  { name: 'श्री कमल सिंह', nameEn: 'Shri Kamal Singh', role: 'स०अ०', qualification: 'M.A., B.Ed.' },
+  { name: 'श्री राजवीर सिंह', nameEn: 'Shri Rajveer Singh', role: 'स०अ०', qualification: 'M.Sc., B.Ed.' },
+  { name: 'श्री विपिन कुमार', nameEn: 'Shri Vipin Kumar', role: 'स०अ०/समन्वय प्रमुख', qualification: 'M.Sc., B.Ed.' },
+  { name: 'श्री महीपाल सिंह', nameEn: 'Shri Mahipal Singh', role: 'स०अ०', qualification: 'M.A.(Eng.), B.Ed.' },
+  { name: 'श्री सुधीर सिंह चौहान', nameEn: 'Shri Sudhir Singh Chauhan', role: 'स०अ०', qualification: 'B.Sc., B.Ed.' },
+  { name: 'श्री उमेश सिंह', nameEn: 'Shri Umesh Singh', role: 'स०अ०', qualification: 'M.A., B.Ed.' },
+  { name: 'श्री अरविन्द भगोलीवाल', nameEn: 'Shri Arvind Bhagoliwal', role: 'स०अ०', qualification: 'M.A.(Eng.), B.Ed.' },
+  { name: 'श्रीमती ऊषा गुप्ता', nameEn: 'Shrimati Usha Gupta', role: 'स०अ०', qualification: 'M.A.(Mus.), B.Ed., Bhaskar' },
+];
+
+export const partTimeFaculty = [
+  { name: 'श्री शिवि भारद्वाज', nameEn: 'Shri Shivi Bhardwaj', role: 'प्रवक्ता (अ० का०)', qualification: 'M.Sc., B.Ed.' },
+  { name: 'श्रीमती मधुवाला', nameEn: 'Shrimati Madhuwala', role: 'स० अ० (अ० का०)', qualification: 'M.A. I.G.D. Bombay' },
+  { name: 'श्री मलिखान सिंह', nameEn: 'Shri Malikhan Singh', role: 'स० अ० (अ० का०)', qualification: 'B.Sc., B.Ed.' },
+  { name: 'श्री जितेन्द्र कुमार', nameEn: 'Shri Jitendra Kumar', role: 'स० अ० (अ० का०)', qualification: 'B.Sc., CCC' },
+  { name: 'श्री भगवती प्रसाद', nameEn: 'Shri Bhagwati Prasad', role: 'स० अ० (अ० का०)', qualification: 'M.A., B.Ed.' },
+  { name: 'श्री वीरेश कुमार', nameEn: 'Shri Veeresh Kumar', role: 'स० अ० (अ० का०)', qualification: 'M.A., B.Ed.' },
+];
+
+export const officeFaculty = [
+  { name: 'श्री शशांक माहेश्वरी', nameEn: 'Shri Shashank Maheshwari', role: 'कार्यालय प्रमुख (प्रा०)', roleEn: 'Office Head (Provincial)', qualification: 'M.Com., B.Ed.', imageSlug: 'shri-shashank-1.png' },
+  { name: 'श्री अशोक कुमार', nameEn: 'Shri Ashok Kumar', role: 'कार्यालय सहायक (प्रा०)', roleEn: 'Office Assistant (Provincial)', qualification: 'B.A.', imageSlug: 'shri-ashok-1.png' },
+  { name: 'श्री मनीष राणा', nameEn: 'Shri Manish Rana', role: 'कार्यालय सहायक (प्रा०)', roleEn: 'Office Assistant (Provincial)', qualification: 'B.Com., CCC, DOAP', imageSlug: 'shri-manish-1.png' },
+  { name: 'श्री हर्ष कुमार सिंह', nameEn: 'Shri Harsh Kumar Singh', role: 'कार्यालय सहायक (अ० का०)', roleEn: 'Office Assistant (Part-time)', qualification: 'M.Com., B.Ed., CCC', imageSlug: 'shri-harsh-1.png' },
+];
+
+export const groupDStaff = [
+  { name: 'श्री चन्द्र प्रताप सिंह', role: 'लैब बॉय (अ० का०)', qualification: 'B.Sc.' },
+  { name: 'श्री अंकित अग्रवाल', role: 'लैब बॉय (अ० का०)', qualification: 'B.Sc.' },
+  { name: 'श्री चित्रपाल सिंह', role: 'कर्मचारी', qualification: 'Class 7' },
+  { name: 'श्रीमती सुनीता देवी', role: 'कर्मचारी (अ० का०)', qualification: 'Class 9' },
+  { name: 'श्री सुशील कुमार', role: 'कर्मचारी (अ० का०)', qualification: 'Class 10' },
+  { name: 'श्री रेवतीराम', role: 'कर्मचारी (अ० का०)', qualification: 'Class 5' },
+  { name: 'श्री कल्लू सिंह', role: 'कर्मचारी (अ० का०)', qualification: 'Class 7' },
+  { name: 'श्री सन्तोष कुमार', role: 'वाहन चालक (अ० का०)', qualification: 'Class 5' },
+  { name: 'श्री मान सिंह', role: 'वाहन चालक (अ० का०)', qualification: 'Class 5' },
+  { name: 'श्री पुष्पेन्द्र', role: 'वाहन चालक (अ० का०)', qualification: 'Class 12' },
+  { name: 'श्री पवन कुमार', role: 'वाहन चालक (अ० का०)', qualification: 'B.Sc.' },
+  { name: 'श्री महीपाल सिंह', role: 'वाहन चालक (अ० का०)', qualification: 'Class 5' },
+  { name: 'श्री राजेश', role: 'सफाईकर्मी (अ० का०)', qualification: 'Class 5' },
+  { name: 'श्री आशीष', role: 'सफाईकर्मी (अ० का०)', qualification: 'B.A.' },
+  { name: 'श्री अर्जुन', role: 'सफाईकर्मी (अ० का०)', qualification: 'Class 5' },
+];
+
 export const navLinks = [
   { label: 'Home', labelHi: 'होम', href: '/' },
-  { label: 'About Us', labelHi: 'हमारे बारे में', href: '/about' },
+  {
+    label: 'About Us',
+    labelHi: 'हमारे बारे में',
+    href: '/about',
+    children: [
+      { label: 'About School', labelHi: 'विद्यालय परिचय', href: '/about' },
+      { label: 'By The Guardian', labelHi: 'संरक्षक', href: '/guardian' },
+      { label: "From Manager's Pen", labelHi: 'प्रबन्धक की कलम', href: '/manager-pen' },
+      { label: "Principal's Message", labelHi: 'प्रधानाचार्य संदेश', href: '/principal-message' },
+    ],
+  },
   {
     label: 'Academics',
     labelHi: 'शिक्षण',
     href: '/programs',
     children: [
       { label: 'Programs', labelHi: 'पाठ्यक्रम', href: '/programs' },
-      { label: 'Faculty', labelHi: 'संकाय', href: '/faculty' },
+      { label: 'Administration', labelHi: 'प्रशासन', href: '/faculty' },
+      { label: 'Teaching Faculty', labelHi: 'शिक्षण संकाय', href: '/teaching-faculty' },
+      { label: 'Office Faculty', labelHi: 'कार्यालय संकाय', href: '/office-faculty' },
+      { label: 'Group D Staff', labelHi: 'कर्मचारीगण', href: '/group-d' },
     ],
   },
   { label: 'Gallery', labelHi: 'गैलरी', href: '/gallery' },

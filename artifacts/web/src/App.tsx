@@ -10,6 +10,12 @@ import Faculty from '@/pages/faculty';
 import Gallery from '@/pages/gallery';
 import Downloads from '@/pages/downloads';
 import Contact from '@/pages/contact';
+import Guardian from '@/pages/guardian';
+import ManagerPen from '@/pages/manager-pen';
+import PrincipalMessage from '@/pages/principal-message';
+import TeachingFaculty from '@/pages/teaching-faculty';
+import OfficeFaculty from '@/pages/office-faculty';
+import GroupD from '@/pages/group-d';
 
 const queryClient = new QueryClient();
 
@@ -18,8 +24,14 @@ function Router() {
     <Switch>
       <Route path="/" component={Home} />
       <Route path="/about" component={About} />
+      <Route path="/guardian" component={Guardian} />
+      <Route path="/manager-pen" component={ManagerPen} />
+      <Route path="/principal-message" component={PrincipalMessage} />
       <Route path="/programs" component={Programs} />
       <Route path="/faculty" component={Faculty} />
+      <Route path="/teaching-faculty" component={TeachingFaculty} />
+      <Route path="/office-faculty" component={OfficeFaculty} />
+      <Route path="/group-d" component={GroupD} />
       <Route path="/gallery" component={Gallery} />
       <Route path="/downloads" component={Downloads} />
       <Route path="/contact" component={Contact} />
