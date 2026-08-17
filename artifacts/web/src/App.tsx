@@ -16,6 +16,7 @@ import PrincipalMessage from '@/pages/principal-message';
 import TeachingFaculty from '@/pages/teaching-faculty';
 import OfficeFaculty from '@/pages/office-faculty';
 import GroupD from '@/pages/group-d';
+import AdminPage from '@/pages/admin';
 
 const queryClient = new QueryClient();
 
@@ -35,6 +36,7 @@ function Router() {
       <Route path="/gallery" component={Gallery} />
       <Route path="/downloads" component={Downloads} />
       <Route path="/contact" component={Contact} />
+      <Route path="/admin" component={AdminPage} />
       <Route component={NotFound} />
     </Switch>
   );

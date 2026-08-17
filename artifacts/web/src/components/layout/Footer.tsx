@@ -1,9 +1,20 @@
 import { Link } from 'wouter';
 import { Phone, Mail, MapPin, Facebook, Instagram, ExternalLink, ArrowRight } from 'lucide-react';
-import { schoolInfo, navLinks, externalLinks, downloads } from '@/data/school';
+import { schoolInfo as fallbackSchoolInfo, navLinks, externalLinks, downloads } from '@/data/school';
+import { useManagedContent } from '@/lib/content-api';
 
 export default function Footer() {
   const year = new Date().getFullYear();
+  const { data: managedContent } = useManagedContent();
+  const schoolInfo = managedContent?.schoolInfo
+    ? {
+        ...managedContent.schoolInfo,
+        socialLinks: {
+          facebook: managedContent.schoolInfo.facebook,
+          instagram: managedContent.schoolInfo.instagram,
+        },
+      }
+    : fallbackSchoolInfo;
 
   const quickLinks = navLinks.filter((l) => !l.children);
   const academicLinks = navLinks.find((l) => l.children)?.children ?? [];

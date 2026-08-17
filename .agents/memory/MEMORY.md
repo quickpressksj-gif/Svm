@@ -1,1 +1,2 @@
 - [School website build](school-website-build.md) — full school site built from scratch; all pages, routing, components, and theme in place.
+- [Content management](content-management.md) — database-backed school details, notices and news with static public fallbacks and signed admin sessions.

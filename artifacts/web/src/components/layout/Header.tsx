@@ -2,13 +2,24 @@ import { useState, useEffect } from 'react';
 import { Link, useLocation } from 'wouter';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Phone, Mail, MapPin, Facebook, Instagram, ChevronDown, Menu, X, GraduationCap } from 'lucide-react';
-import { schoolInfo, navLinks } from '@/data/school';
+import { schoolInfo as fallbackSchoolInfo, navLinks } from '@/data/school';
+import { useManagedContent } from '@/lib/content-api';
 
 export default function Header() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [academicsOpen, setAcademicsOpen] = useState(false);
   const [location] = useLocation();
+  const { data: managedContent } = useManagedContent();
+  const schoolInfo = managedContent?.schoolInfo
+    ? {
+        ...managedContent.schoolInfo,
+        socialLinks: {
+          facebook: managedContent.schoolInfo.facebook,
+          instagram: managedContent.schoolInfo.instagram,
+        },
+      }
+    : fallbackSchoolInfo;
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 40);

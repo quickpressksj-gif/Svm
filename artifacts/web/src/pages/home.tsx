@@ -9,6 +9,7 @@ import Layout from '@/components/layout/Layout';
 import HeroSlider from '@/components/sections/HeroSlider';
 import NoticeBar from '@/components/sections/NoticeBar';
 import { stats, news, achievements, externalLinks } from '@/data/school';
+import { useManagedContent } from '@/lib/content-api';
 
 /* ── Animated counter hook ── */
 function useCountUp(rawValue: string) {
@@ -110,6 +111,7 @@ const programPreviews = [
 
 /* ── Main component ── */
 export default function HomePage() {
+  const { data: managedContent } = useManagedContent();
   return (
     <Layout>
       {/* 1. Hero */}
@@ -302,7 +304,7 @@ export default function HomePage() {
               </div>
             </div>
             <div className="space-y-5">
-              {news.map((item) => {
+              {(managedContent?.news ?? news).map((item) => {
                 const d = new Date(item.date);
                 const month = d.toLocaleString('en', { month: 'short' }).toUpperCase();
                 const day = d.getDate();
@@ -324,7 +326,9 @@ export default function HomePage() {
                       <h3 className="font-semibold text-foreground text-base mb-1 group-hover:text-primary transition-colors">
                         {item.titleEn}
                       </h3>
-                      <p className="text-amber-600 text-xs font-medium mb-2">{item.title}</p>
+                      <p className="text-amber-600 text-xs font-medium mb-2">
+                        {'titleHi' in item ? item.titleHi : item.title}
+                      </p>
                       <p className="text-muted-foreground text-sm leading-relaxed line-clamp-2">
                         {item.description}
                       </p>

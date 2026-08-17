@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { Phone, Mail, MapPin, Clock, Send, CheckCircle } from 'lucide-react';
 import Layout from '@/components/layout/Layout';
 import { schoolInfo } from '@/data/school';
+import { useManagedContent } from '@/lib/content-api';
 import { useToast } from '@/hooks/use-toast';
 
 const fadeUp = { hidden: { opacity: 0, y: 24 }, visible: { opacity: 1, y: 0 } };
@@ -108,6 +109,42 @@ type FormState = {
 const initial: FormState = { name: '', phone: '', email: '', subject: '', message: '', grade: '' };
 
 export default function ContactPage() {
+  const { data: managedContent } = useManagedContent();
+  const displaySchoolInfo = managedContent?.schoolInfo ?? schoolInfo;
+  const contactCards = [
+    {
+      icon: Phone,
+      title: 'Phone',
+      titleHi: 'फोन',
+      content: displaySchoolInfo.phone,
+      isArray: true,
+      href: (v: string) => `tel:${v}`,
+    },
+    {
+      icon: Mail,
+      title: 'Email',
+      titleHi: 'ईमेल',
+      content: [displaySchoolInfo.email],
+      isArray: false,
+      href: (v: string) => `mailto:${v}`,
+    },
+    {
+      icon: MapPin,
+      title: 'Address',
+      titleHi: 'पता',
+      content: [displaySchoolInfo.address],
+      isArray: false,
+      href: () => displaySchoolInfo.mapUrl,
+    },
+    {
+      icon: Clock,
+      title: 'Office Hours',
+      titleHi: 'कार्यालय समय',
+      content: ['Mon – Sat: 8:00 AM – 2:00 PM', 'Sunday: Closed'],
+      isArray: true,
+      href: null,
+    },
+  ];
   const [form, setForm] = useState<FormState>(initial);
   const [sending, setSending] = useState(false);
   const [sent, setSent] = useState(false);
@@ -339,19 +376,19 @@ export default function ContactPage() {
             <SectionLabel>Location</SectionLabel>
             <h2 className="font-display text-3xl font-bold text-primary mb-2">Find Us on Map</h2>
             <p className="text-muted-foreground text-sm mb-6">
-              हमें ढूंढें — {schoolInfo.address}
+              हमें ढूंढें — {displaySchoolInfo.address}
             </p>
 
             <div className="rounded-3xl overflow-hidden shadow-xl border border-border/40 bg-muted">
               <iframe
-                src={schoolInfo.mapUrl}
+                src={displaySchoolInfo.mapUrl}
                 width="100%"
                 height="420"
                 style={{ border: 0, display: 'block' }}
                 allowFullScreen
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
-                title={`Map showing location of ${schoolInfo.nameEn}`}
+                title={`Map showing location of ${displaySchoolInfo.nameEn}`}
               />
             </div>
 

@@ -1,7 +1,10 @@
 import { Bell } from 'lucide-react';
-import { notices } from '@/data/school';
+import { notices as fallbackNotices } from '@/data/school';
+import { useManagedContent } from '@/lib/content-api';
 
 export default function NoticeBar() {
+  const { data: managedContent } = useManagedContent();
+  const notices = managedContent?.notices ?? fallbackNotices;
   // Duplicate notices for seamless loop
   const doubled = [...notices, ...notices];
 
