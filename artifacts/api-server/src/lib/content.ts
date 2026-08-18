@@ -1,6 +1,14 @@
 import { asc, desc, eq } from "drizzle-orm";
-import { db, newsTable, noticesTable, siteSettingsTable } from "@workspace/db";
-import type { News, Notice, SchoolInfo } from "@workspace/db";
+import {
+  db,
+  facultyTable,
+  galleryTable,
+  newsTable,
+  noticesTable,
+  pageContentTable,
+  siteSettingsTable,
+} from "@workspace/db";
+import type { Faculty, GalleryItem, News, Notice, PageContent, SchoolInfo } from "@workspace/db";
 
 const defaultSchoolInfo: SchoolInfo = {
   name: "श्री सूरज प्रसाद डागा सरस्वती विद्या मन्दिर इण्टर कॉलेज",
@@ -60,6 +68,17 @@ const defaultNews = [
   },
 ];
 
+const defaultPages = [
+  ["home", "School Home", "विद्यालय का होम पेज"],
+  ["about", "About School", "विद्यालय के बारे में"],
+  ["principal-message", "Principal Message", "प्रधानाचार्य संदेश"],
+  ["academics", "Academics", "शैक्षणिक जानकारी"],
+  ["facilities", "Facilities", "विद्यालय की सुविधाएं"],
+  ["achievements", "Achievements", "उपलब्धियां"],
+  ["admission-information", "Admission Information", "प्रवेश जानकारी"],
+  ["settings", "Website Settings", "वेबसाइट सेटिंग्स"],
+] as const;
+
 let seedPromise: Promise<void> | undefined;
 
 export function getDefaultSchoolInfo() {
@@ -98,6 +117,22 @@ export async function ensureContentSeeded() {
       if (existingNews.length === 0) {
         await db.insert(newsTable).values(defaultNews);
       }
+
+      const existingPages = await db
+        .select({ id: pageContentTable.id })
+        .from(pageContentTable)
+        .limit(1);
+      if (existingPages.length === 0) {
+        await db.insert(pageContentTable).values(
+          defaultPages.map(([slug, title, titleHi]) => ({
+            slug,
+            title,
+            titleHi,
+            body: "",
+            bodyHi: "",
+          })),
+        );
+      }
     })().catch((error) => {
       seedPromise = undefined;
       throw error;
@@ -134,16 +169,48 @@ export async function getPublicNews() {
     .orderBy(desc(newsTable.date), desc(newsTable.updatedAt));
 }
 
+export async function getPublicFaculty() {
+  await ensureContentSeeded();
+  return db
+    .select()
+    .from(facultyTable)
+    .where(eq(facultyTable.published, true))
+    .orderBy(asc(facultyTable.sortOrder), asc(facultyTable.name));
+}
+
+export async function getPublicGallery() {
+  await ensureContentSeeded();
+  return db
+    .select()
+    .from(galleryTable)
+    .where(eq(galleryTable.published, true))
+    .orderBy(asc(galleryTable.sortOrder), desc(galleryTable.updatedAt));
+}
+
+export async function getPublicPages() {
+  await ensureContentSeeded();
+  return db
+    .select()
+    .from(pageContentTable)
+    .where(eq(pageContentTable.published, true));
+}
+
 export async function getAdminContent(): Promise<{
   schoolInfo: SchoolInfo;
   notices: Notice[];
   news: News[];
+  faculty: Faculty[];
+  gallery: GalleryItem[];
+  pages: PageContent[];
 }> {
   await ensureContentSeeded();
-  const [schoolInfo, notices, news] = await Promise.all([
+  const [schoolInfo, notices, news, faculty, gallery, pages] = await Promise.all([
     getSchoolInfo(),
     db.select().from(noticesTable).orderBy(asc(noticesTable.sortOrder), desc(noticesTable.updatedAt)),
     db.select().from(newsTable).orderBy(desc(newsTable.date), desc(newsTable.updatedAt)),
+    db.select().from(facultyTable).orderBy(asc(facultyTable.category), asc(facultyTable.sortOrder), asc(facultyTable.name)),
+    db.select().from(galleryTable).orderBy(asc(galleryTable.sortOrder), desc(galleryTable.updatedAt)),
+    db.select().from(pageContentTable).orderBy(asc(pageContentTable.slug)),
   ]);
-  return { schoolInfo, notices, news };
+  return { schoolInfo, notices, news, faculty, gallery, pages };
 }

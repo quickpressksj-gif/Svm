@@ -3,23 +3,28 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { X, ChevronLeft, ChevronRight, ZoomIn } from 'lucide-react';
 import Layout from '@/components/layout/Layout';
 import { galleryImages } from '@/data/school';
+import { useManagedContent } from '@/lib/content-api';
 
 const fadeUp = { hidden: { opacity: 0, y: 24 }, visible: { opacity: 1, y: 0 } };
 const stagger = { hidden: {}, visible: { transition: { staggerChildren: 0.07 } } };
 
 export default function GalleryPage() {
+  const { data: managedContent } = useManagedContent();
+  const displayImages = managedContent?.gallery.length
+    ? managedContent.gallery.map((item) => ({ src: item.imageUrl, full: item.imageUrl, alt: item.alt }))
+    : galleryImages;
   const [lightbox, setLightbox] = useState<number | null>(null);
 
   const open = (i: number) => setLightbox(i);
   const close = () => setLightbox(null);
 
   const prev = useCallback(() => {
-    setLightbox((i) => (i !== null ? (i - 1 + galleryImages.length) % galleryImages.length : null));
-  }, []);
+    setLightbox((i) => (i !== null ? (i - 1 + displayImages.length) % displayImages.length : null));
+  }, [displayImages.length]);
 
   const next = useCallback(() => {
-    setLightbox((i) => (i !== null ? (i + 1) % galleryImages.length : null));
-  }, []);
+    setLightbox((i) => (i !== null ? (i + 1) % displayImages.length : null));
+  }, [displayImages.length]);
 
   useEffect(() => {
     if (lightbox === null) return;
@@ -73,7 +78,7 @@ export default function GalleryPage() {
             className="columns-1 sm:columns-2 lg:columns-3 xl:columns-4 gap-4 space-y-4"
             style={{ columnGap: '1rem' }}
           >
-            {galleryImages.map((img, i) => (
+            {displayImages.map((img, i) => (
               <motion.div
                 key={i}
                 variants={fadeUp}
@@ -119,7 +124,7 @@ export default function GalleryPage() {
             style={{ background: 'rgba(0,0,0,0.95)' }}
             role="dialog"
             aria-modal="true"
-            aria-label={`Photo lightbox: ${galleryImages[lightbox].alt}`}
+            aria-label={`Photo lightbox: ${displayImages[lightbox].alt}`}
             onClick={close}
           >
             {/* Close */}
@@ -133,7 +138,7 @@ export default function GalleryPage() {
 
             {/* Counter */}
             <div className="absolute top-5 left-1/2 -translate-x-1/2 bg-black/40 backdrop-blur-sm border border-white/10 text-white/70 text-xs font-mono px-4 py-1.5 rounded-full z-10">
-              {lightbox + 1} / {galleryImages.length}
+              {lightbox + 1} / {displayImages.length}
             </div>
 
             {/* Prev */}
@@ -157,11 +162,11 @@ export default function GalleryPage() {
                 onClick={(e) => e.stopPropagation()}
               >
                 <img
-                  src={galleryImages[lightbox].full}
-                  alt={galleryImages[lightbox].alt}
+                  src={displayImages[lightbox].full}
+                  alt={displayImages[lightbox].alt}
                   className="max-h-[80vh] w-auto max-w-full object-contain rounded-xl shadow-2xl"
                 />
-                <p className="text-white/60 text-sm font-medium">{galleryImages[lightbox].alt}</p>
+                <p className="text-white/60 text-sm font-medium">{displayImages[lightbox].alt}</p>
               </motion.div>
             </AnimatePresence>
 
@@ -176,7 +181,7 @@ export default function GalleryPage() {
 
             {/* Dots */}
             <div className="absolute bottom-5 left-1/2 -translate-x-1/2 flex gap-1.5">
-              {galleryImages.map((_, i) => (
+              {displayImages.map((_, i) => (
                 <button
                   key={i}
                   onClick={(e) => { e.stopPropagation(); setLightbox(i); }}

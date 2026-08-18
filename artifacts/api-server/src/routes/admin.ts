@@ -1,10 +1,23 @@
 import { Router, type IRouter } from "express";
-import { db, newsTable, noticesTable, siteSettingsTable } from "@workspace/db";
-import { and, eq } from "drizzle-orm";
+import {
+  db,
+  enquiriesTable,
+  facultyTable,
+  galleryTable,
+  newsTable,
+  noticesTable,
+  pageContentTable,
+  siteSettingsTable,
+} from "@workspace/db";
+import { and, desc, eq } from "drizzle-orm";
 import {
   adminSchoolInfoSchema,
+  insertEnquirySchema,
+  insertFacultySchema,
+  insertGallerySchema,
   insertNewsSchema,
   insertNoticeSchema,
+  insertPageContentSchema,
 } from "@workspace/db";
 import { getAdminContent } from "../lib/content";
 import {
@@ -40,6 +53,20 @@ router.post("/admin/logout", (req, res) => {
 router.get("/admin/session", (req, res) => {
   const cookie = req.cookies?.sspd_admin_session;
   res.json({ authenticated: isValidAdminSession(cookie) });
+});
+
+router.post("/enquiries", async (req, res, next) => {
+  try {
+    const parsed = insertEnquirySchema.safeParse(req.body);
+    if (!parsed.success) {
+      res.status(400).json({ error: "Please complete the enquiry details.", details: parsed.error.flatten() });
+      return;
+    }
+    const [enquiry] = await db.insert(enquiriesTable).values(parsed.data).returning();
+    res.status(201).json({ enquiry });
+  } catch (error) {
+    next(error);
+  }
 });
 
 router.use("/admin", requireAdmin);
@@ -174,6 +201,166 @@ router.delete("/admin/news/:id", async (req, res, next) => {
     }
     await db.delete(newsTable).where(eq(newsTable.id, id));
     res.status(204).end();
+  } catch (error) {
+    next(error);
+  }
+});
+
+router.post("/admin/faculty", async (req, res, next) => {
+  try {
+    const parsed = insertFacultySchema.safeParse(req.body);
+    if (!parsed.success) {
+      res.status(400).json({ error: "Please complete all faculty details.", details: parsed.error.flatten() });
+      return;
+    }
+    const [faculty] = await db.insert(facultyTable).values(parsed.data).returning();
+    res.status(201).json({ faculty });
+  } catch (error) {
+    next(error);
+  }
+});
+
+router.put("/admin/faculty/:id", async (req, res, next) => {
+  try {
+    const id = parseId(req.params.id);
+    if (!id) {
+      res.status(400).json({ error: "Invalid faculty id." });
+      return;
+    }
+    const parsed = insertFacultySchema.partial().safeParse(req.body);
+    if (!parsed.success) {
+      res.status(400).json({ error: "Please check the faculty details.", details: parsed.error.flatten() });
+      return;
+    }
+    const [faculty] = await db
+      .update(facultyTable)
+      .set({ ...parsed.data, updatedAt: new Date() })
+      .where(eq(facultyTable.id, id))
+      .returning();
+    if (!faculty) {
+      res.status(404).json({ error: "Faculty member not found." });
+      return;
+    }
+    res.json({ faculty });
+  } catch (error) {
+    next(error);
+  }
+});
+
+router.delete("/admin/faculty/:id", async (req, res, next) => {
+  try {
+    const id = parseId(req.params.id);
+    if (!id) {
+      res.status(400).json({ error: "Invalid faculty id." });
+      return;
+    }
+    await db.delete(facultyTable).where(eq(facultyTable.id, id));
+    res.status(204).end();
+  } catch (error) {
+    next(error);
+  }
+});
+
+router.post("/admin/gallery", async (req, res, next) => {
+  try {
+    const parsed = insertGallerySchema.safeParse(req.body);
+    if (!parsed.success) {
+      res.status(400).json({ error: "Please add a gallery image.", details: parsed.error.flatten() });
+      return;
+    }
+    const [gallery] = await db.insert(galleryTable).values(parsed.data).returning();
+    res.status(201).json({ gallery });
+  } catch (error) {
+    next(error);
+  }
+});
+
+router.put("/admin/gallery/:id", async (req, res, next) => {
+  try {
+    const id = parseId(req.params.id);
+    if (!id) {
+      res.status(400).json({ error: "Invalid gallery image id." });
+      return;
+    }
+    const parsed = insertGallerySchema.partial().safeParse(req.body);
+    if (!parsed.success) {
+      res.status(400).json({ error: "Please check the gallery details.", details: parsed.error.flatten() });
+      return;
+    }
+    const [gallery] = await db
+      .update(galleryTable)
+      .set({ ...parsed.data, updatedAt: new Date() })
+      .where(eq(galleryTable.id, id))
+      .returning();
+    if (!gallery) {
+      res.status(404).json({ error: "Gallery image not found." });
+      return;
+    }
+    res.json({ gallery });
+  } catch (error) {
+    next(error);
+  }
+});
+
+router.delete("/admin/gallery/:id", async (req, res, next) => {
+  try {
+    const id = parseId(req.params.id);
+    if (!id) {
+      res.status(400).json({ error: "Invalid gallery image id." });
+      return;
+    }
+    await db.delete(galleryTable).where(eq(galleryTable.id, id));
+    res.status(204).end();
+  } catch (error) {
+    next(error);
+  }
+});
+
+router.put("/admin/pages/:slug", async (req, res, next) => {
+  try {
+    const parsed = insertPageContentSchema.omit({ slug: true }).partial().safeParse(req.body);
+    if (!parsed.success) {
+      res.status(400).json({ error: "Please check the page content.", details: parsed.error.flatten() });
+      return;
+    }
+    const [page] = await db
+      .update(pageContentTable)
+      .set({ ...parsed.data, updatedAt: new Date() })
+      .where(eq(pageContentTable.slug, req.params.slug))
+      .returning();
+    if (!page) {
+      res.status(404).json({ error: "Page content not found." });
+      return;
+    }
+    res.json({ page });
+  } catch (error) {
+    next(error);
+  }
+});
+
+router.get("/admin/enquiries", async (_req, res, next) => {
+  try {
+    const enquiries = await db.select().from(enquiriesTable).orderBy(desc(enquiriesTable.createdAt));
+    res.json({ enquiries });
+  } catch (error) {
+    next(error);
+  }
+});
+
+router.put("/admin/enquiries/:id", async (req, res, next) => {
+  try {
+    const id = parseId(req.params.id);
+    const status = typeof req.body?.status === "string" ? req.body.status : "";
+    if (!id || !["new", "in-progress", "resolved"].includes(status)) {
+      res.status(400).json({ error: "Invalid enquiry update." });
+      return;
+    }
+    const [enquiry] = await db.update(enquiriesTable).set({ status }).where(eq(enquiriesTable.id, id)).returning();
+    if (!enquiry) {
+      res.status(404).json({ error: "Enquiry not found." });
+      return;
+    }
+    res.json({ enquiry });
   } catch (error) {
     next(error);
   }

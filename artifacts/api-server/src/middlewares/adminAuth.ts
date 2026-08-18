@@ -12,11 +12,12 @@ function getSessionSecret() {
   return secret;
 }
 
-function getAdminPassword() {
-  // ADMIN_PASSWORD can be supplied for a separate password. Keeping the
-  // existing session secret as the fallback makes this usable immediately in
-  // the imported project without adding another required secret.
-  return process.env.ADMIN_PASSWORD ?? getSessionSecret();
+function getAdminPasswords() {
+  // Keep the existing session-secret fallback so an imported project remains
+  // usable, while allowing two independently managed Replit Secrets.
+  const primary = process.env.ADMIN_PASSWORD ?? getSessionSecret();
+  const secondary = process.env.ADMIN_PASSWORD_2 ?? primary;
+  return [primary, secondary];
 }
 
 function sign(payload: string) {
@@ -26,9 +27,11 @@ function sign(payload: string) {
 }
 
 export function isAdminPasswordValid(password: string) {
-  const expected = Buffer.from(getAdminPassword());
-  const actual = Buffer.from(password);
-  return expected.length === actual.length && timingSafeEqual(expected, actual);
+  return getAdminPasswords().some((expectedValue) => {
+    const expected = Buffer.from(expectedValue);
+    const actual = Buffer.from(password);
+    return expected.length === actual.length && timingSafeEqual(expected, actual);
+  });
 }
 
 export function createAdminSession() {

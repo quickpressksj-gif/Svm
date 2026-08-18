@@ -155,14 +155,23 @@ export default function ContactPage() {
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     setSending(true);
-    // Simulate network delay
-    await new Promise((r) => setTimeout(r, 1400));
-    setSending(false);
-    setSent(true);
-    toast({
-      title: 'Message Sent!',
-      description: 'We will get back to you within 1–2 business days.',
-    });
+    try {
+      const response = await fetch('/api/enquiries', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...form, kind: 'contact' }),
+      });
+      if (!response.ok) {
+        const body = await response.json().catch(() => ({}));
+        throw new Error(body.error ?? 'Unable to send your message.');
+      }
+      setSent(true);
+      toast({ title: 'Message Sent!', description: 'We will get back to you within 1–2 business days.' });
+    } catch (error) {
+      toast({ title: 'Message could not be sent', description: error instanceof Error ? error.message : 'Please try again.', variant: 'destructive' });
+    } finally {
+      setSending(false);
+    }
   };
 
   const handleReset = () => {

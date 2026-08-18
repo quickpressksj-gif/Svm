@@ -33,10 +33,58 @@ export interface ManagedNews {
   published: boolean;
 }
 
+export interface ManagedFaculty {
+  id: number;
+  category: 'teaching' | 'administrative' | 'group-d';
+  name: string;
+  nameEn: string;
+  role: string;
+  roleEn: string;
+  qualification: string;
+  imageUrl: string;
+  published: boolean;
+  sortOrder: number;
+}
+
+export interface ManagedGallery {
+  id: number;
+  title: string;
+  alt: string;
+  imageUrl: string;
+  published: boolean;
+  sortOrder: number;
+}
+
+export interface ManagedPage {
+  id: number;
+  slug: string;
+  title: string;
+  titleHi: string;
+  body: string;
+  bodyHi: string;
+  published: boolean;
+}
+
+export interface ManagedEnquiry {
+  id: number;
+  kind: 'contact' | 'admission';
+  name: string;
+  phone: string;
+  email: string;
+  subject: string;
+  message: string;
+  grade: string;
+  status: 'new' | 'in-progress' | 'resolved';
+  createdAt: string;
+}
+
 export interface ManagedContent {
   schoolInfo: ManagedSchoolInfo;
   notices: ManagedNotice[];
   news: ManagedNews[];
+  faculty: ManagedFaculty[];
+  gallery: ManagedGallery[];
+  pages: ManagedPage[];
 }
 
 export const contentQueryKey = ['managed-school-content'];

@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { Search, Users, BookOpen, Filter } from 'lucide-react';
 import Layout from '@/components/layout/Layout';
 import { teachingFaculty, partTimeFaculty } from '@/data/school';
+import { useManagedContent } from '@/lib/content-api';
 
 const fadeUp = { hidden: { opacity: 0, y: 16 }, visible: { opacity: 1, y: 0 } };
 const stagger = { hidden: {}, visible: { transition: { staggerChildren: 0.04 } } };
@@ -10,13 +11,14 @@ const stagger = { hidden: {}, visible: { transition: { staggerChildren: 0.04 } }
 type Category = 'all' | 'provincial' | 'parttime';
 
 export default function TeachingFacultyPage() {
+  const { data: managedContent } = useManagedContent();
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState<Category>('all');
 
   const allFaculty = useMemo(() => [
-    ...teachingFaculty.map(f => ({ ...f, type: 'provincial' as const })),
+    ...(managedContent?.faculty.filter(f => f.category === 'teaching').map(f => ({ ...f, type: 'provincial' as const, image: f.imageUrl })) ?? teachingFaculty.map(f => ({ ...f, type: 'provincial' as const, image: '' }))),
     ...partTimeFaculty.map(f => ({ ...f, type: 'parttime' as const })),
-  ], []);
+  ], [managedContent]);
 
   const filtered = useMemo(() => {
     const q = query.toLowerCase().trim();
@@ -28,9 +30,9 @@ export default function TeachingFacultyPage() {
   }, [allFaculty, query, category]);
 
   const stats = [
-    { value: teachingFaculty.length, label: 'Provincial Staff', labelHi: 'प्रांतीय' },
+    { value: allFaculty.filter(f => f.type === 'provincial').length, label: 'Provincial Staff', labelHi: 'प्रांतीय' },
     { value: partTimeFaculty.length, label: 'Part-time', labelHi: 'अंशकालीन' },
-    { value: teachingFaculty.length + partTimeFaculty.length, label: 'Total Faculty', labelHi: 'कुल' },
+    { value: allFaculty.length, label: 'Total Faculty', labelHi: 'कुल' },
   ];
 
   const categories: { value: Category; label: string; labelHi: string }[] = [
