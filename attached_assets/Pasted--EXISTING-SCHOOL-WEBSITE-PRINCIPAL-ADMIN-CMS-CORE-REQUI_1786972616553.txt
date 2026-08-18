@@ -1,0 +1,946 @@
+# EXISTING SCHOOL WEBSITE — PRINCIPAL ADMIN CMS
+
+## CORE REQUIREMENT
+
+The **public School Information Website is ALREADY COMPLETED and designed**.
+
+DO NOT redesign the public website.
+
+DO NOT create a new frontend website.
+
+DO NOT change the existing website's UI, layout, colors, animations, navigation, or page structure.
+
+Your task is ONLY to create a **CMS Admin Panel** that connects to the existing website and allows the Principal/authorized school staff to update the existing website content without touching code.
+
+The Admin Panel must work as a **content management system for the existing website**.
+
+When the Principal changes content in the Admin Panel, the corresponding content on the public website must update automatically.
+
+---
+
+# 1. ADMIN LOGIN
+
+Create a secure Admin Login page.
+
+Fields:
+
+- Email
+- Password
+
+Features:
+
+- Login
+- Logout
+- Forgot Password
+- Show/Hide Password
+- Remember Me
+- Protected Admin Routes
+- Session Management
+
+After successful login:
+
+`/admin/dashboard`
+
+The public website must remain accessible without login.
+
+---
+
+# 2. PRINCIPAL DASHBOARD
+
+Create a simple dashboard designed for a school Principal.
+
+Do NOT make it look like a complicated software ERP.
+
+The dashboard should immediately show:
+
+### Website Overview
+
+- Total Published Notices
+- Total News Posts
+- Upcoming Events
+- Gallery Albums
+- Faculty Members
+- Admission Enquiries
+- Contact Enquiries
+
+### Quick Actions
+
+Large buttons:
+
+- Edit Homepage
+- Add Notice
+- Add News
+- Add Event
+- Upload Gallery
+- Update Faculty
+- Update Admission Information
+- Update Contact Details
+
+### Recent Activity
+
+Show:
+
+- Recently updated page
+- Recently published notice
+- Recently uploaded gallery
+- Recently added event
+
+---
+
+# 3. WEBSITE CONTENT MANAGEMENT
+
+The most important requirement:
+
+The Admin Panel must control the content already displayed on the public website.
+
+Do not create unnecessary new pages.
+
+First identify/map the existing website sections.
+
+Example:
+
+PUBLIC WEBSITE
+
+Home
+→ Admin: Home Page
+
+About
+→ Admin: About School
+
+Principal Message
+→ Admin: Principal Message
+
+Academics
+→ Admin: Academics
+
+Faculty
+→ Admin: Faculty
+
+Facilities
+→ Admin: Facilities
+
+Admissions
+→ Admin: Admissions
+
+News
+→ Admin: News
+
+Events
+→ Admin: Events
+
+Gallery
+→ Admin: Gallery
+
+Notices
+→ Admin: Notices
+
+Contact
+→ Admin: Contact
+
+---
+
+# 4. HOMEPAGE EDITOR
+
+Create an easy visual editor for the existing homepage.
+
+The Principal should be able to edit existing homepage content without changing the design.
+
+Manage:
+
+### Hero Section
+
+- Heading
+- Subtitle
+- Existing background image
+- Button text
+- Button link
+
+### School Introduction
+
+- Heading
+- Description
+- Existing image
+
+### Highlights
+
+- Title
+- Description
+- Number/stat
+- Icon if already supported
+
+### Principal Message
+
+- Principal photo
+- Principal name
+- Designation
+- Message
+
+### Featured Facilities
+
+Select which existing facilities appear on homepage.
+
+### Featured Achievements
+
+Select which achievements appear on homepage.
+
+IMPORTANT:
+
+The Principal can edit CONTENT only.
+
+Do not allow the Principal to accidentally break the website layout.
+
+---
+
+# 5. ABOUT SCHOOL
+
+Allow editing of existing About page content.
+
+Fields:
+
+- About School heading
+- About School description
+- History
+- Vision
+- Mission
+- Objectives
+- Images
+
+Use a simple rich text editor.
+
+The Principal should be able to:
+
+- Edit
+- Save Draft
+- Preview
+- Publish
+
+---
+
+# 6. PRINCIPAL MESSAGE
+
+Create a dedicated editor.
+
+Fields:
+
+- Principal Photo
+- Principal Name
+- Designation
+- Message
+- Signature
+
+Buttons:
+
+- Save
+- Preview
+- Publish
+
+When published, the public website must automatically show the updated message.
+
+---
+
+# 7. ACADEMICS
+
+Allow the Principal to update existing academic information.
+
+Manage:
+
+- Classes Offered
+- Subjects
+- Curriculum
+- Teaching Methodology
+- Academic Information
+- Academic Session
+
+Do not create student management.
+
+This is only website information.
+
+---
+
+# 8. FACULTY & STAFF
+
+Create an easy faculty editor.
+
+Display all existing faculty in cards/table.
+
+Each faculty member:
+
+- Photo
+- Name
+- Designation
+- Qualification
+- Department
+- Subject
+- Experience
+- Short Bio
+- Display Order
+- Published/Hidden
+
+Actions:
+
+- Edit
+- Preview
+- Publish/Hide
+- Delete
+
+Add Faculty button:
+
+`+ Add Faculty`
+
+The faculty changes must automatically reflect on the public website.
+
+---
+
+# 9. FACILITIES
+
+Manage the facilities already displayed on the website.
+
+Examples:
+
+- Smart Classroom
+- Science Lab
+- Computer Lab
+- Library
+- Playground
+- Auditorium
+- Transport
+- Hostel
+
+Each facility:
+
+- Name
+- Image
+- Description
+- Display Order
+- Published/Hidden
+
+Actions:
+
+- Edit
+- Delete
+- Hide/Show
+
+---
+
+# 10. ADMISSION INFORMATION
+
+This section is very important.
+
+Allow Principal to update:
+
+### Admission Process
+
+- Admission steps
+- Instructions
+- Eligibility
+
+### Required Documents
+
+- Document list
+
+### Important Dates
+
+- Admission start date
+- Admission deadline
+- Other dates
+
+### Fee Information
+
+Only if the existing website already contains fee information.
+
+### Prospectus
+
+- Upload PDF
+- Replace PDF
+- Delete PDF
+
+The public website should always show the latest published information.
+
+---
+
+# 11. NOTICE MANAGEMENT
+
+Create the simplest possible Notice system.
+
+Principal can:
+
+`+ Add Notice`
+
+Fields:
+
+- Notice Title
+- Description
+- Notice Date
+- Category
+- PDF Attachment
+- Important Notice
+- Publish Date
+
+Actions:
+
+- Save Draft
+- Preview
+- Publish
+- Edit
+- Unpublish
+- Delete
+
+Categories:
+
+- General
+- Admission
+- Examination
+- Holiday
+- Event
+- Important
+
+Published notices should automatically appear on the existing public website.
+
+---
+
+# 12. NEWS & UPDATES
+
+Principal can create website news.
+
+Fields:
+
+- Title
+- Thumbnail
+- Description
+- Full Content
+- Date
+- Featured
+- Status
+
+Actions:
+
+- Draft
+- Preview
+- Publish
+- Edit
+- Delete
+
+Published news should automatically appear in the existing News section.
+
+---
+
+# 13. EVENTS
+
+Create an existing website Events manager.
+
+Fields:
+
+- Event Name
+- Date
+- Time
+- Location
+- Description
+- Banner
+- Event Category
+
+Actions:
+
+- Add
+- Edit
+- Delete
+- Publish
+- Unpublish
+
+Automatically separate:
+
+- Upcoming Events
+- Past Events
+
+based on date.
+
+---
+
+# 14. GALLERY
+
+Create a simple media manager.
+
+### Create Album
+
+Fields:
+
+- Album Name
+- Description
+- Date
+- Cover Image
+
+### Upload Photos
+
+Support:
+
+- Multiple image upload
+- Drag & Drop
+- Image preview
+- Delete image
+- Replace image
+
+### Album Actions
+
+- Edit
+- Publish
+- Hide
+- Delete
+
+The gallery must automatically update on the public website.
+
+IMPORTANT:
+
+Automatically optimize large uploaded images where possible.
+
+Do not allow extremely large files to slow down the website.
+
+---
+
+# 15. ACHIEVEMENTS
+
+Allow Principal to add/edit school achievements.
+
+Fields:
+
+- Achievement Title
+- Category
+- Description
+- Image
+- Date
+- Award
+- Featured
+
+Categories:
+
+- Academic
+- Sports
+- Cultural
+- Competition
+- School Achievement
+
+---
+
+# 16. DOWNLOADS
+
+Allow Principal to manage documents already shown on the website.
+
+Examples:
+
+- Prospectus
+- Admission Form
+- Academic Calendar
+- Holiday List
+- School Rules
+- Important Forms
+- Other PDFs
+
+Features:
+
+- Upload
+- Replace
+- Preview
+- Download
+- Delete
+- Publish/Unpublish
+
+---
+
+# 17. CONTACT INFORMATION
+
+Principal can update:
+
+- School Name
+- Address
+- Phone
+- Mobile
+- Email
+- Office Hours
+- Admission Office Hours
+- Google Maps Location
+
+### Social Media
+
+- Facebook
+- Instagram
+- YouTube
+- X
+- LinkedIn
+
+Changes should immediately reflect on the public website after publishing.
+
+---
+
+# 18. CONTACT / ADMISSION ENQUIRIES
+
+Create a simple enquiry inbox.
+
+### Contact Enquiries
+
+Show:
+
+- Name
+- Phone
+- Email
+- Subject
+- Message
+- Date
+- Status
+
+### Admission Enquiries
+
+Show:
+
+- Student Name
+- Parent Name
+- Phone
+- Email
+- Class Interested
+- Message
+- Date
+- Status
+
+Statuses:
+
+- New
+- Contacted
+- Follow-up
+- Closed
+
+The Principal should be able to:
+
+- View
+- Mark as read
+- Update status
+- Delete
+
+---
+
+# 19. WEBSITE PREVIEW
+
+This is very important.
+
+Every major content update should have:
+
+`Preview`
+
+button.
+
+The Principal should be able to see how the content will look on the actual website before publishing.
+
+Provide:
+
+- Desktop Preview
+- Tablet Preview
+- Mobile Preview
+
+---
+
+# 20. DRAFT & PUBLISH SYSTEM
+
+Do NOT directly overwrite live content whenever the Principal starts editing.
+
+Use:
+
+`Draft → Preview → Publish`
+
+Example:
+
+Principal edits Principal Message.
+
+Status:
+
+`Draft`
+
+Principal clicks:
+
+`Preview`
+
+If satisfied:
+
+`Publish`
+
+Only then should the public website change.
+
+---
+
+# 21. VERSION HISTORY
+
+For important pages, maintain version history.
+
+Example:
+
+Principal Message
+
+Version 1
+Updated: 10 Aug 2026
+
+Version 2
+Updated: 15 Aug 2026
+
+Version 3
+Updated: 17 Aug 2026
+
+Allow:
+
+- View previous version
+- Restore previous version
+
+This prevents accidental content loss.
+
+---
+
+# 22. MEDIA LIBRARY
+
+Create one central Media Library.
+
+Manage:
+
+- Images
+- PDFs
+- Videos/URLs
+
+Features:
+
+- Search
+- Filter
+- Upload
+- Preview
+- Replace
+- Delete
+
+When an image is already uploaded, allow the Principal to reuse it instead of uploading it again.
+
+---
+
+# 23. ADMIN SIDEBAR
+
+Keep the sidebar very simple.
+
+```text
+Dashboard
+
+Website
+├── Home Page
+├── About School
+├── Principal Message
+├── Academics
+├── Faculty & Staff
+├── Facilities
+└── Achievements
+
+Admissions
+├── Admission Information
+├── Enquiries
+└── Prospectus
+
+Content
+├── Notices
+├── News & Updates
+├── Events
+├── Gallery
+└── Downloads
+
+Messages
+└── Contact Enquiries
+
+Media Library
+
+Settings
+├── Contact Information
+├── Social Media
+├── Website Settings
+└── Admin Profile
+```
+
+---
+
+# 24. PRINCIPAL-FRIENDLY UX
+
+The Principal may not be technically experienced.
+
+Therefore:
+
+DO NOT use complicated technical terminology.
+
+Instead of:
+
+`Create Database Record`
+
+show:
+
+`Add Notice`
+
+Instead of:
+
+`Deploy`
+
+show:
+
+`Publish to Website`
+
+Instead of:
+
+`Update CMS Entry`
+
+show:
+
+`Save Changes`
+
+Instead of:
+
+`Media Asset`
+
+show:
+
+`Image / File`
+
+Every form should have clear labels and helper text.
+
+---
+
+# 25. CONTENT SAFETY
+
+The Principal should NOT be able to accidentally modify:
+
+- Website layout
+- React components
+- CSS
+- Database structure
+- API configuration
+- Authentication configuration
+- Navigation structure unless explicitly allowed
+- Website code
+
+The Admin Panel controls **content**, not the website's underlying design/code.
+
+---
+
+# 26. ROLE
+
+Initially create only:
+
+### Principal Admin
+
+Permissions:
+
+- View website content
+- Create content
+- Edit content
+- Delete content
+- Publish content
+- Manage notices
+- Manage news
+- Manage events
+- Manage gallery
+- Manage faculty
+- Manage admissions information
+- Manage contact information
+- View enquiries
+
+Do not create unnecessary roles unless required later.
+
+---
+
+# 27. SECURITY
+
+Implement:
+
+- Secure authentication
+- Protected `/admin/*` routes
+- Password reset
+- Session expiration
+- Logout
+- Role-based permissions
+- Activity logs
+- Confirmation before destructive actions
+
+For important publishing actions, clearly show:
+
+`Are you sure you want to publish this update?`
+
+---
+
+# 28. EXISTING WEBSITE INTEGRATION
+
+IMPORTANT:
+
+The Admin Panel and existing public website must use the SAME content source.
+
+For example:
+
+Admin updates:
+
+`Principal Message`
+
+↓
+
+Database/CMS
+
+↓
+
+Public Website
+
+↓
+
+Updated Principal Message appears automatically.
+
+Do NOT create duplicate static content.
+
+Do NOT hardcode admin data.
+
+Do NOT use fake local-only state as the final implementation.
+
+---
+
+# 29. EXISTING DESIGN MUST REMAIN UNCHANGED
+
+The public website is already complete.
+
+Therefore:
+
+- Do not redesign it.
+- Do not change existing components unnecessarily.
+- Do not change existing routes unnecessarily.
+- Do not change colors.
+- Do not change typography.
+- Do not change animations.
+- Do not change responsive behavior.
+- Do not remove existing sections.
+
+Only connect existing content to the CMS where required.
+
+---
+
+# 30. FINAL OBJECTIVE
+
+The final system should work like this:
+
+```text
+PUBLIC SCHOOL WEBSITE
+        │
+        │
+        ▼
+   CMS DATABASE
+        ▲
+        │
+        │
+PRINCIPAL ADMIN PANEL
+```
+
+Principal logs in → edits website content → previews → publishes → public website automatically updates.
+
+The Principal should be able to manage the website **without developer help and without writing any code**.
+
+The Admin Panel should feel like a **simple, premium, school-specific CMS**, not a complicated ERP.
+
+The most important priorities are:
+
+1. Easy for Principal
+2. Safe editing
+3. Preview before publishing
+4. Automatic website updates
+5. Image/file management
+6. Draft & Publish
+7. Version history
+8. Secure login
+9. Mobile responsive Admin Panel
+10. No changes to the existing public website design
